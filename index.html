@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arda Yeşilbaş</title>
+<meta name="description" content="Arda Yeşilbaş'ın oyun ve mobil uygulama projeleri: KYK Simülatörü, The Last Candle ve DiyetBütçem.">
+<meta name="theme-color" content="#0E4B3B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ardayesilbas.com.tr/">
+<meta property="og:title" content="Arda Yeşilbaş">
+<meta property="og:description" content="Oyun ve mobil uygulama projelerim: KYK Simülatörü, The Last Candle, DiyetBütçem.">
+<meta property="og:image" content="https://ardayesilbas.com.tr/assets/og.png">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Yazı tipleri: hepsi bu sunucudan yüklenir (lisanslar: assets/fonts/LISANSLAR.txt) */
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo-tr.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+@font-face{font-family:"Tinos";src:url(assets/fonts/tinos-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Tinos";src:url(assets/fonts/tinos-400-tr.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+@font-face{font-family:"Tinos";src:url(assets/fonts/tinos-700-latin.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Tinos";src:url(assets/fonts/tinos-700-tr.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+@font-face{font-family:"Plex Mono";src:url(assets/fonts/plexmono-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Plex Mono";src:url(assets/fonts/plexmono-400-tr.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+@font-face{font-family:"Plex Mono";src:url(assets/fonts/plexmono-600-latin.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Plex Mono";src:url(assets/fonts/plexmono-600-tr.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+011E-011F,U+0130,U+015E-015F,U+20BA}
+@font-face{font-family:"TLC Pixel";src:url(assets/fonts/tlc-pixel-10.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  /* Çerçeve: yeşilbaş ördeğinin renkleri */
+  --yesil:#0E4B3B; --yesil-acik:#2A8A6D; --beyaz:#F3F5F1; --gaga:#E4B73E;
+  /* KYK: yurt koridoru */
+  --duvar:#ECEDE7; --boya:#93C5B8; --serit:#2F4F4A;
+  /* The Last Candle: mum ışığı */
+  --gece:#1C1110; --tas:#2B1716; --kor:#F0A040; --parsomen:#EADDC6; --kul:#A8968A;
+  /* DiyetBütçem: market */
+  --tezgah:#E4EDE2; --taze:#2E7D32; --taze-koyu:#1B5E20;
+  --genislik:1180px; --kenar:clamp(20px,5vw,64px); --ust-h:56px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.125rem;line-height:1.55;color:#1d2622;background:var(--yesil)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--odak,var(--gaga));outline-offset:3px}
+.ic{max-width:var(--genislik);margin:0 auto;padding-inline:var(--kenar)}
+main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
+.gizli{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.atla{position:absolute;left:-9999px;top:10px;z-index:100;background:var(--gaga);color:#000;padding:8px 12px;font-weight:700}
+.atla:focus{left:16px}
+
+/* Üst menü */
+.ust{position:sticky;top:0;z-index:50;background:var(--yesil);color:var(--beyaz);border-bottom:1px solid rgba(243,245,241,.14)}
+.ust nav{max-width:var(--genislik);margin:0 auto;padding-inline:var(--kenar);height:var(--ust-h);display:flex;align-items:center;gap:24px}
+.ust-ad{font-weight:700;font-stretch:115%;text-decoration:none;white-space:nowrap;font-size:1rem}
+.ust ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.ust ul::-webkit-scrollbar{display:none}
+.ust ul a{display:block;padding:8px 12px;text-decoration:none;font-size:.9375rem;white-space:nowrap}
+.ust ul a:hover{background:rgba(243,245,241,.08)}
+.ust ul a[aria-current="true"]{box-shadow:inset 0 -3px 0 var(--gaga)}
+
+/* Giriş */
+.giris{background:var(--yesil);color:var(--beyaz);padding-block:clamp(32px,5vw,64px) clamp(64px,9vw,112px)}
+.giris h1{margin:0;font-size:clamp(3rem,12vw,8rem);line-height:.9;font-weight:800;font-stretch:125%;letter-spacing:-.01em}
+.tanitim{max-width:36em;margin:24px 0 0;font-size:clamp(1.125rem,1.7vw,1.3125rem);color:rgba(243,245,241,.86)}
+.kapilar{list-style:none;margin:clamp(36px,4.5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.kapi{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;height:340px;padding:22px 24px;text-decoration:none}
+.kapi-yazi{position:relative;display:flex;flex-direction:column;gap:2px}
+.kapi-yazi strong{font-size:1.375rem;line-height:1.15;font-weight:750}
+.kapi-yazi span{font-size:1rem}
+.kapi-yazi em{font-style:normal;font-size:.875rem;margin-top:10px;font-weight:600}
+.kapi:hover .kapi-yazi strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* KYK kapısı: iki renkli koridor duvarı ve oda numarası */
+.kapi--kyk{color:#132622;background:linear-gradient(var(--duvar) 0 54%,var(--serit) 54% calc(54% + 8px),var(--boya) calc(54% + 8px))}
+.plaka{position:absolute;top:21%;left:50%;transform:translateX(-50%);padding:8px 22px 7px;font-weight:700;font-stretch:85%;font-size:1.875rem;line-height:1;letter-spacing:.04em;color:#1e2a2a;background:linear-gradient(180deg,#E6EAEC,#B4BCC0);border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.75)}
+.plaka::before,.plaka::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#89939a}
+.plaka::before{left:7px}.plaka::after{right:7px}
+/* The Last Candle kapısı: taş kemer ve oyunun kendi mumu */
+.kapi--tlc{color:var(--parsomen);background:radial-gradient(circle at 50% 36%,rgba(240,160,64,.30),rgba(240,160,64,0) 44%),var(--tas);border-radius:50% 50% 0 0/24% 24% 0 0}
+.mum{position:absolute;top:20%;left:50%;width:96px;height:144px;margin-left:-48px;background:url(assets/tlc/mum.png) 0 0/384px 144px no-repeat;image-rendering:pixelated}
+@media (prefers-reduced-motion:no-preference){.mum{animation:alev .54s steps(3) infinite}}
+@keyframes alev{to{background-position:-288px 0}}
+/* DiyetBütçem kapısı: market fişi */
+.kapi--db{color:#262626;padding-bottom:40px}
+.kapi--db::before{content:"";position:absolute;inset:0;z-index:-1;background:#FDFDFB;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.mini-fis{position:absolute;top:26px;left:24px;right:24px;font-family:"Plex Mono",ui-monospace,monospace;font-size:.8125rem;line-height:1.75;display:flex;flex-direction:column}
+.mini-fis b{font-weight:600;text-align:center;letter-spacing:.1em;padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed #8d8d8d}
+.mini-fis span{display:flex;justify-content:space-between;gap:10px}
+.mini-fis i{font-style:normal}
+.mini-fis .ara{border-top:1px dashed #8d8d8d;margin-top:6px;padding-top:6px;font-weight:600}
+
+/* Ortak parçalar */
+.oda h2{margin:0}
+.giris-p{font-size:1.25rem;line-height:1.5;max-width:33em;margin:24px 0 0}
+.madde{margin:0;padding:0;list-style:none}
+.madde li{position:relative;padding-left:22px;margin:0 0 10px;max-width:36em}
+.madde li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;background:currentColor}
+.kunye{margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;max-width:40em}
+.kunye > div{border-top:2px solid currentColor;padding-top:8px}
+.kunye dt{font-size:.875rem;font-weight:700}
+.kunye dd{margin:2px 0 0;font-size:1rem}
+.video-kare{margin:0}
+.video-kare video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0f1a17}
+.video-kare figcaption{font-size:.9375rem;margin-top:10px}
+
+/* KYK Simülatörü */
+.kyk{color:#17211e;--odak:var(--yesil)}
+.kyk-duvar-ust{background:var(--duvar);padding-block:clamp(72px,10vw,128px) clamp(56px,7vw,96px)}
+.kyk-serit{height:10px;background:var(--serit)}
+.kyk-duvar-alt{background:var(--boya);padding-block:clamp(56px,7vw,88px) clamp(72px,10vw,128px)}
+.kyk-ust{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.kyk h2{font-size:clamp(2.75rem,6.4vw,4.75rem);line-height:.95;font-weight:800;font-stretch:70%}
+.kyk-not{margin:12px 0 0;font-size:.9375rem;color:#4a5954}
+.kyk-soz{margin:30px 0 0;padding:2px 0 2px 18px;border-left:4px solid var(--serit)}
+.kyk-soz p{margin:0;font-size:1.5rem;line-height:1.3;font-weight:650;font-stretch:88%}
+.kyk-soz footer{font-size:.9375rem;margin-top:6px;color:#4a5954}
+.kyk-hedef{margin:22px 0 0;max-width:33em}
+.kyk-alt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start}
+.kyk h3{margin:0 0 16px;font-size:1.3125rem;font-weight:750}
+.duyuru{margin:-150px 0 0;position:relative}
+.kagit{position:relative;background:#fff;color:#000;font-family:"Tinos","Times New Roman",Times,serif;font-size:.9375rem;line-height:1.35;padding:36px 28px 26px;transform:rotate(-1.4deg);box-shadow:0 1px 1px rgba(0,0,0,.18),0 12px 20px -10px rgba(0,0,0,.4)}
+.kagit::before,.kagit::after{content:"";position:absolute;top:-12px;width:88px;height:26px;background:rgba(241,231,190,.85)}
+.kagit::before{left:16px;transform:rotate(-7deg)}
+.kagit::after{right:16px;transform:rotate(6deg)}
+.kagit p{margin:0}
+.kurum{text-align:center;font-weight:700}
+.duyuru-baslik{text-align:center;font-weight:700;font-size:1.75rem;margin-top:6px!important;text-decoration:underline;text-underline-offset:4px;letter-spacing:.06em}
+.duyuru-alt{text-align:center;font-weight:700;margin:4px 0 16px!important}
+.kagit table{width:100%;border-collapse:collapse}
+.kagit th,.kagit td{border:1px solid #000;padding:5px 7px;text-align:left;vertical-align:top}
+.kagit th{font-weight:700;white-space:nowrap}
+.imza{text-align:right;font-weight:700;margin-top:16px!important}
+.duyuru figcaption{margin-top:16px;font-size:.875rem;color:#1d3a34}
+
+/* The Last Candle */
+.tlc{background:radial-gradient(70% 55% at 15% 0%,rgba(240,160,64,.13),rgba(240,160,64,0) 70%),var(--gece);color:var(--parsomen);--odak:var(--kor);padding-block:clamp(72px,10vw,136px)}
+.tlc-logo{width:597px;height:auto;image-rendering:pixelated}
+.tlc-slogan{font-family:"TLC Pixel",ui-monospace,monospace;font-size:20px;line-height:1.5;margin:18px 0 0;color:var(--kor);max-width:44em}
+.tlc-govde{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);margin-top:clamp(36px,5vw,56px);align-items:start}
+.sahne{margin:0}
+.sahne-ekran{position:relative;aspect-ratio:16/9;background:#000;border:3px solid #3d2521}
+.sahne-ekran video,.sahne-ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sahne figcaption{font-family:"TLC Pixel",ui-monospace,monospace;font-size:20px;line-height:1.4;margin-top:12px;color:var(--kul)}
+.tlc-metin > p{margin:0;max-width:34em}
+.tlc .madde{margin-top:24px}
+.tlc .madde li::before{background:var(--kor)}
+.tlc .kunye > div{border-top-color:rgba(234,221,198,.32)}
+.kunye .tam{grid-column:1/-1}
+.diller{font-family:"TLC Pixel",ui-monospace,monospace;font-size:20px;line-height:1.35}
+.diller span{white-space:nowrap}
+.kareler{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.kare{position:relative;display:block;width:100%;padding:0;border:2px solid #3d2521;background:#000;cursor:pointer;aspect-ratio:16/9;overflow:hidden;color:var(--parsomen)}
+.kare img{width:100%;height:100%;object-fit:cover;opacity:.62}
+.kare:hover img,.kare[aria-pressed="true"] img{opacity:1}
+.kare[aria-pressed="true"]{border-color:var(--kor)}
+.kare--video::after{content:"";position:absolute;left:50%;top:50%;margin:-11px 0 0 -7px;border:11px solid transparent;border-left:17px solid var(--parsomen);border-right:0;filter:drop-shadow(0 1px 2px #000)}
+
+/* DiyetBütçem */
+.db{background:var(--tezgah);color:#1b291c;--odak:var(--taze-koyu);padding-block:clamp(72px,10vw,136px)}
+.db-izgara{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);align-items:start}
+.db h2{font-size:clamp(2.75rem,6.4vw,4.75rem);line-height:.95;font-weight:800;color:var(--taze-koyu);letter-spacing:-.015em}
+.adimlar{margin:30px 0 0;padding:0;list-style:none;counter-reset:adim}
+.adimlar li{counter-increment:adim;position:relative;padding-left:50px;margin:0 0 18px;max-width:33em}
+.adimlar li::before{content:counter(adim);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:50%;background:var(--taze);color:#fff;font-weight:700;font-size:1rem;display:grid;place-items:center}
+.mimari{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px}
+.mimari > span:not(.ok){padding:8px 12px;border:2px solid var(--taze-koyu);background:#fff;font-weight:650;font-size:.9375rem}
+.ok{position:relative;width:26px;height:2px;background:var(--taze-koyu)}
+.ok::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:8px solid var(--taze-koyu);border-right:0}
+.mimari-not{margin:14px 0 0;font-size:1rem;max-width:34em}
+.api-satir{margin:22px 0 0;font-size:1rem}
+.api-durum{display:inline-flex;align-items:center;gap:7px;margin-left:6px;font-weight:600}
+.api-durum::before{content:"";width:9px;height:9px;border-radius:50%;background:#9aa69b}
+.api-durum[data-durum="acik"]::before{background:#2E9E3A}
+.api-durum[data-durum="kapali"]::before{background:#C2412D}
+.fis-kare{margin:8px 0 0}
+.fis{position:relative;isolation:isolate;font-family:"Plex Mono",ui-monospace,monospace;font-size:.875rem;line-height:1.6;color:#262626;padding:32px 28px 48px;transform:rotate(1.2deg);filter:drop-shadow(0 12px 14px rgba(27,94,32,.16))}
+.fis::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.fis p{margin:0}
+.fis-bas{text-align:center;font-weight:600;font-size:1rem;letter-spacing:.14em}
+.fis-alt{text-align:center;margin-bottom:14px!important}
+.fis table{width:100%;border-collapse:collapse}
+.fis tbody{border-top:1px dashed #8a8a8a}
+.fis th{text-align:left;font-weight:600;padding:8px 0 2px}
+.fis td{padding:1px 0}
+.fis td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.fis .toplam td{font-weight:600;padding-bottom:8px}
+.fis-fark{display:flex;justify-content:space-between;border-top:3px double #262626;padding-top:8px;font-weight:600;font-size:1rem}
+.fis-not{margin-top:12px!important;border-top:1px dashed #8a8a8a;padding-top:10px}
+.fis-kare figcaption{margin-top:18px;font-size:.875rem;max-width:30em}
+
+/* İletişim */
+.alt{background:var(--yesil);color:var(--beyaz);padding-block:clamp(64px,8vw,104px) 40px}
+.alt h2{margin:0;font-size:clamp(2.25rem,5vw,3.5rem);line-height:1;font-weight:800;font-stretch:125%}
+.alt p{max-width:36em;margin:18px 0 0}
+.alt a{text-decoration-color:var(--gaga);text-decoration-thickness:2px}
+.ordek{color:rgba(243,245,241,.72);font-size:1rem}
+.telif{margin-top:56px!important;font-size:.875rem;color:rgba(243,245,241,.6)}
+
+@media (max-width:960px){
+  .kyk-ust,.kyk-alt,.tlc-govde,.db-izgara{grid-template-columns:minmax(0,1fr)}
+  .duyuru{margin-top:8px}
+  .kareler{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fis{max-width:420px}
+}
+@media (max-width:760px){
+  .ust-ad{display:none}
+  .ust ul{margin-left:calc(var(--kenar) * -0.5)}
+  .kapilar{grid-template-columns:minmax(0,1fr)}
+  .kapi{height:200px}
+  .kapi-yazi{max-width:58%}
+  .plaka{top:auto;bottom:30px;left:auto;right:24px;transform:none}
+  .kapi--kyk{background:linear-gradient(var(--duvar) 0 38%,var(--serit) 38% calc(38% + 6px),var(--boya) calc(38% + 6px))}
+  .kapi--tlc{border-radius:44% 44% 0 0/30% 30% 0 0}
+  .mum{top:auto;bottom:22px;left:auto;right:28px;margin-left:0;transform:scale(.8);transform-origin:bottom right}
+  .mini-fis{left:auto;width:40%;top:22px;font-size:.6875rem}
+  .kapi--db .kapi-yazi{max-width:52%}
+  .kunye{grid-template-columns:minmax(0,1fr)}
+  .tlc-slogan,.sahne figcaption,.diller{font-size:20px}
+}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <nav aria-label="Bölümler">
+    <a class="ust-ad" href="#icerik">Arda Yeşilbaş</a>
+    <ul>
+      <li><a href="#kyk">KYK Simülatörü</a></li>
+      <li><a href="#the-last-candle">The Last Candle</a></li>
+      <li><a href="#diyetbutcem">DiyetBütçem</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="icerik">
+  <section class="giris" aria-labelledby="ad">
+    <div class="ic">
+      <h1 id="ad">Arda<br>Yeşilbaş</h1>
+      <p class="tanitim">Düzce Üniversitesi'nde Arka-Yüz Yazılım Geliştirme okuyorum. Unity ve Godot'la oyun, Flutter ve .NET'le mobil uygulama yapıyorum. Aşağıdaki üç kapı üç projeme açılıyor.</p>
+      <ul class="kapilar">
+        <li>
+          <a class="kapi kapi--kyk" href="#kyk">
+            <span class="plaka" aria-hidden="true">135</span>
+            <span class="kapi-yazi"><strong>KYK Simülatörü</strong><span>Unity ile 3D yurt hayatı</span><em>Geliştiriliyor</em></span>
+          </a>
+        </li>
+        <li>
+          <a class="kapi kapi--tlc" href="#the-last-candle">
+            <span class="mum" aria-hidden="true"></span>
+            <span class="kapi-yazi"><strong>The Last Candle</strong><span>Godot ile 2D piksel macera</span><em>Tamamlandı</em></span>
+          </a>
+        </li>
+        <li>
+          <a class="kapi kapi--db" href="#diyetbutcem">
+            <span class="mini-fis" aria-hidden="true">
+              <b>DİYETBÜTÇEM</b>
+              <span>150 g somon<i>149,70</i></span>
+              <span>yerine hamsi<i>59,70</i></span>
+              <span class="ara">Fark<i>90,00 ₺</i></span>
+            </span>
+            <span class="kapi-yazi"><strong>DiyetBütçem</strong><span>Bütçeye göre diyet planı</span><em>API yayında</em></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="kyk" class="oda kyk" aria-labelledby="kyk-baslik">
+    <div class="kyk-duvar-ust">
+      <div class="ic kyk-ust">
+        <div>
+          <h2 id="kyk-baslik">KYK Simülatörü</h2>
+          <p class="kyk-not">Çalışma adı. Oyunun asıl adı kurmaca olacak.</p>
+          <p class="giris-p">Birinci şahıs, 3D, mizahlı-gerçekçi bir yurt hayatı simülasyonu. Üniversiteye yeni başlamış bir öğrenci olarak 14 haftalık bir dönemi yurtta geçiriyorsun; para, uyku, ders ve arkadaşlar arasında her gün seçim yapıyorsun.</p>
+          <blockquote class="kyk-soz">
+            <p>Her seçim bir şeyden vazgeçmektir.</p>
+            <footer>Tasarım belgesinin ilk kuralı</footer>
+          </blockquote>
+          <p class="kyk-hedef">Hedefim, yurtta kalmış birinin oynarken “bu bende de oldu” demesi.</p>
+        </div>
+        <figure class="video-kare">
+          <video id="kyk-video" data-oto muted loop playsinline controls preload="metadata" poster="assets/kyk/kapak.webp">
+            <source src="assets/kyk/oynanis.mp4" type="video/mp4">
+          </video>
+          <figcaption>Oynanış: Kayıt Haftası'nın ilk günü</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="kyk-serit" aria-hidden="true"></div>
+    <div class="kyk-duvar-alt">
+      <div class="ic kyk-alt">
+        <div>
+          <h3>Şu an oyunda neler var</h3>
+          <ul class="madde">
+            <li>Dönemden bir hafta önce, bavulla yurdun bahçe kapısında başlayan Kayıt Haftası: kayıt, yatak takımı, ilk çamaşır, şehir gezisi.</li>
+            <li>Saç, yüz, kas ve kıyafet seçilen karakter atölyesi.</li>
+            <li>Kendi programıyla yaşayan oda arkadaşları Kerem, Emre ve Burak; güvenlikte Selim, yemekhanede Hatice Abla.</li>
+            <li>Telefon, gün planı ve görevler; burs günü, vize ve final haftaları.</li>
+            <li>Çay içerken kolunu uzatan, otururken eğilen bir beden ve gerçek kayıtlardan seçilmiş oda sesleri.</li>
+          </ul>
+          <dl class="kunye">
+            <div><dt>Motor</dt><dd>Unity 6.3 LTS, URP, C#</dd></div>
+            <div><dt>Platform</dt><dd>PC</dd></div>
+            <div><dt>Durum</dt><dd>Geliştiriliyor, şu an ilk bölümü cilalıyorum</dd></div>
+            <div><dt>Kod</dt><dd>Özel repo</dd></div>
+          </dl>
+        </div>
+        <figure class="duyuru">
+          <div class="kagit">
+            <p class="kurum">ABNİ ERKEK ÖĞRENCİ YURDU</p>
+            <p class="duyuru-baslik">DUYURU</p>
+            <p class="duyuru-alt">Kayıt Haftası Programı</p>
+            <table>
+              <tbody>
+                <tr><th scope="row">Pazartesi</th><td>Geliş: kayıt, yatak takımı, ilk gece</td></tr>
+                <tr><th scope="row">Salı</th><td>Eksikler: vesikalık, kantin alışverişi</td></tr>
+                <tr><th scope="row">Çarşamba</th><td>Kampüs: öğrenci kartı, ilk çamaşır</td></tr>
+                <tr><th scope="row">Perşembe</th><td>Komşular: Deniz'in kolileri, çay ocağı</td></tr>
+                <tr><th scope="row">Cuma</th><td>Kurallar: sıcak su yok, müdürün toplantısı</td></tr>
+                <tr><th scope="row">Cumartesi</th><td>Şehir: şehir gezisi, annenin kolisi</td></tr>
+                <tr><th scope="row">Pazar</th><td>Oda arkadaşları geliyor</td></tr>
+              </tbody>
+            </table>
+            <p class="imza">Yurt Müdürlüğü</p>
+          </div>
+          <figcaption>Oyundaki Kayıt Haftası takvimi</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="the-last-candle" class="oda tlc" aria-labelledby="tlc-baslik">
+    <div class="ic">
+      <h2 id="tlc-baslik"><img class="tlc-logo" src="assets/tlc/logo.png" width="199" height="55" alt="The Last Candle"></h2>
+      <p class="tlc-slogan">Karanlık bir kasaba, lanetli bir mağara ve sönmemesi gereken son mum.</p>
+      <div class="tlc-govde">
+        <div class="tlc-sol">
+        <figure class="sahne">
+          <div class="sahne-ekran">
+            <video id="tlc-video" data-oto muted loop playsinline controls preload="metadata" poster="assets/tlc/town.webp">
+              <source src="assets/tlc/oynanis.mp4" type="video/mp4">
+            </video>
+            <img id="tlc-resim" src="assets/tlc/town.webp" width="960" height="540" alt="" hidden>
+          </div>
+          <figcaption id="sahne-yazi">Oynanış</figcaption>
+        </figure>
+        <ul class="kareler" aria-label="Oyundan görüntüler">
+        <li><button type="button" class="kare kare--video" aria-pressed="true" data-tur="video" data-yazi="Oynanış"><img src="assets/tlc/title-kucuk.webp" width="320" height="180" alt="Oynanış videosu"></button></li>
+        <li><button type="button" class="kare" aria-pressed="false" data-src="assets/tlc/town.webp" data-yazi="Aethelgard kasabası"><img src="assets/tlc/town-kucuk.webp" width="320" height="180" alt="Aethelgard kasabası"></button></li>
+        <li><button type="button" class="kare" aria-pressed="false" data-src="assets/tlc/cave.webp" data-yazi="Boğulmuş Bataklık: Çürük Sarnıçlar"><img src="assets/tlc/cave-kucuk.webp" width="320" height="180" alt="Boğulmuş Bataklık: Çürük Sarnıçlar"></button></li>
+        <li><button type="button" class="kare" aria-pressed="false" data-src="assets/tlc/boss.webp" data-yazi="Boss dövüşü: Kemik Kanatlı İblis"><img src="assets/tlc/boss-kucuk.webp" width="320" height="180" alt="Boss dövüşü: Kemik Kanatlı İblis"></button></li>
+        <li><button type="button" class="kare" aria-pressed="false" data-src="assets/tlc/final.webp" data-yazi="Son savaş: İblis Malakor"><img src="assets/tlc/final-kucuk.webp" width="320" height="180" alt="Son savaş: İblis Malakor"></button></li>
+        <li><button type="button" class="kare" aria-pressed="false" data-src="assets/tlc/shop.webp" data-yazi="Olive'in dükkânı"><img src="assets/tlc/shop-kucuk.webp" width="320" height="180" alt="Olive'in dükkânı"></button></li>
+        <li><button type="button" class="kare" aria-pressed="false" data-src="assets/tlc/seal.webp" data-yazi="Mühürlü kat: dökümhanenin ısısı ve su teknesi"><img src="assets/tlc/seal-kucuk.webp" width="320" height="180" alt="Mühürlü kat: dökümhanenin ısısı ve su teknesi"></button></li>
+      </ul>
+        </div>
+        <div class="tlc-metin">
+          <p>Godot 4 ile yaptığım, hikâye odaklı, yukarıdan bakışlı 2D piksel aksiyon-macera oyunu. Şövalye Gideon, Sonsuz Sükût Günü'nden önce kutsal mumlar için balmumu bulmak üzere mühürlü Madenciler Mağarası'na iniyor. Her dönüşünde kasaba biraz daha değişiyor; gerçek, mağaranın en dibinde bekliyor.</p>
+          <ul class="madde">
+            <li>Dört derinlik, mühürlü katlar ve Katakomplar</li>
+            <li>Her biri farklı oynanan altı boss ve dört gizli muhafız</li>
+            <li>Taş itme, ışık taşı, ayna ve çan bulmacaları</li>
+            <li>Her dönüşte değişen kasaba: sakin, sessiz, boş, yanan</li>
+            <li>Beş yan görev, üç zorluk seviyesi, gamepad desteği</li>
+            <li>Oyun için bestelenmiş müzikler</li>
+          </ul>
+          <dl class="kunye">
+            <div><dt>Motor</dt><dd>Godot 4.7.2, GDScript</dd></div>
+            <div><dt>Platform</dt><dd>PC (Windows)</dd></div>
+            <div><dt>Süre</dt><dd>Yaklaşık 2,5–3 saat</dd></div>
+            <div><dt>Durum</dt><dd>Tamamlandı, sürüm 1.1.2</dd></div>
+            <div class="tam"><dt>Diller</dt><dd class="diller"><span>English</span>, <span>Türkçe</span>, <span>Русский</span>, <span>简体中文</span>, <span>Français</span>, <span>Español</span></dd></div>
+            <div><dt>Kod</dt><dd>Özel repo</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="diyetbutcem" class="oda db" aria-labelledby="db-baslik">
+    <div class="ic db-izgara">
+      <div>
+        <h2 id="db-baslik">DiyetBütçem</h2>
+        <p class="giris-p">Diyetisyenin verdiği listeyi bütçene, alerjilerine ve sevmediğin besinlere göre gün gün haftalık ya da aylık plana çeviren Android uygulaması. Mobil Uygulama Geliştirme dersinin final projesi.</p>
+        <ol class="adimlar">
+          <li><strong>Listeyi ver.</strong> Fotoğrafını çek ya da elle gir; uygulama besinleri ve miktarları tanır.</li>
+          <li><strong>Kendini anlat.</strong> Bütçeni, plan süresini, alerjilerini ve sevmediğin besinleri gir.</li>
+          <li><strong>Planı al.</strong> Pahalı ya da sana uygun olmayan bir besin, aynı gruptan yakın kalori ve proteindeki bir besinle değişir. Miktarlar azalmaz; alışveriş listesi ve tahmini maliyet çıkar.</li>
+        </ol>
+        <div class="mimari" role="img" aria-label="Flutter uygulaması, HTTPS ve JWT ile .NET 10 Web API'ye bağlanır; API de SQL Server veritabanını kullanır.">
+          <span>Flutter uygulaması</span><span class="ok"></span><span>.NET 10 Web API</span><span class="ok"></span><span>SQL Server</span>
+        </div>
+        <p class="mimari-not">Yapay zekâ yalnızca liste fotoğrafını okur. Bütçe ve besin hesabını API, veritabanındaki değerlerle yapar; telefon modele hiç bağlanmaz.</p>
+        <p class="api-satir">Sunucu: <a href="https://api.ardayesilbas.com.tr/api/durum">api.ardayesilbas.com.tr</a><span class="api-durum" id="api-durum" aria-live="polite">kontrol ediliyor</span></p>
+        <dl class="kunye">
+          <div><dt>Teknoloji</dt><dd>Flutter, .NET 10 Web API, SQL Server, EF Core</dd></div>
+          <div><dt>Platform</dt><dd>Android, Google Play'e hazırlanıyor</dd></div>
+          <div><dt>Durum</dt><dd>Kayıt, giriş, e-posta doğrulama, profil ve 140 besinlik veritabanı hazır; sırada listeyi okuma ve plan motoru var</dd></div>
+          <div><dt>Kod</dt><dd><a href="https://github.com/ArdaYesilbas/DiyetButcem">GitHub'da açık</a></dd></div>
+        </dl>
+      </div>
+      <figure class="fis-kare">
+        <div class="fis">
+          <p class="fis-bas">DİYETBÜTÇEM</p>
+          <p class="fis-alt">Bütçeye göre değişim (örnek)</p>
+          <table>
+            <tbody>
+              <tr><th colspan="2" scope="colgroup">Listede</th></tr>
+              <tr><td>60 g kinoa</td><td>35,15</td></tr>
+              <tr><td>150 g hindi göğsü</td><td>79,19</td></tr>
+              <tr><td>150 g somon</td><td>149,70</td></tr>
+              <tr class="toplam"><td>Toplam</td><td>264,04</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="2" scope="colgroup">Yerine</th></tr>
+              <tr><td>60 g bulgur</td><td>3,00</td></tr>
+              <tr><td>150 g tavuk göğsü</td><td>49,35</td></tr>
+              <tr><td>150 g hamsi</td><td>59,70</td></tr>
+              <tr class="toplam"><td>Toplam</td><td>112,05</td></tr>
+            </tbody>
+          </table>
+          <p class="fis-fark"><span>Fark</span><span>151,99 ₺</span></p>
+          <p class="fis-not">Miktar aynı, besin grubu aynı, kalori ve protein yakın.</p>
+        </div>
+        <figcaption>Fiyatlar uygulamanın 140 besinlik veritabanından: marketfiyati.org.tr'deki zincir market fiyatlarının ortancası, 4 Aralık 2026.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer id="iletisim" class="alt">
+  <div class="ic">
+    <h2>İletişim</h2>
+    <p>Kodlarım ve projelerimin son hali GitHub'da: <a href="https://github.com/ArdaYesilbas">github.com/ArdaYesilbas</a></p>
+    <p class="ordek">Sitenin yeşili soyadımdan geliyor: yeşilbaş, başı yeşil olan ördeğin adı.</p>
+    <p class="telif">© 2026 Arda Yeşilbaş</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Menüde, ekranda olan bölümü işaretle
+  var menu = Array.prototype.slice.call(document.querySelectorAll('.ust ul a'));
+  if ('IntersectionObserver' in window) {
+    var bolumIzleyici = new IntersectionObserver(function (girdiler) {
+      girdiler.forEach(function (g) {
+        if (!g.isIntersecting) return;
+        menu.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + g.target.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main > section[id], footer[id]').forEach(function (b) { bolumIzleyici.observe(b); });
+  }
+
+  // Videolar: ekrana gelince sessiz oynar, çıkınca durur; kullanıcı durdurduysa dokunmaz
+  function durdur(v) { v._otomatik = true; v.pause(); }
+  var videolar = Array.prototype.slice.call(document.querySelectorAll('video[data-oto]'));
+  videolar.forEach(function (v) {
+    v.addEventListener('pause', function () {
+      if (v._otomatik) { v._otomatik = false; return; }
+      v._kullanici = true;
+    });
+    v.addEventListener('play', function () { v._kullanici = false; });
+  });
+  if (!azHareket && 'IntersectionObserver' in window) {
+    var videoIzleyici = new IntersectionObserver(function (girdiler) {
+      girdiler.forEach(function (g) {
+        var v = g.target;
+        if (g.isIntersecting) { if (!v._kullanici && !v.hidden) v.play().catch(function () {}); }
+        else if (!v.paused) durdur(v);
+      });
+    }, { threshold: 0.5 });
+    videolar.forEach(function (v) { videoIzleyici.observe(v); });
+  }
+
+  // The Last Candle: küçük resme basınca büyük ekranda göster
+  var kareler = Array.prototype.slice.call(document.querySelectorAll('.kare'));
+  var tlcVideo = document.getElementById('tlc-video');
+  var tlcResim = document.getElementById('tlc-resim');
+  var sahneYazi = document.getElementById('sahne-yazi');
+  kareler.forEach(function (k) {
+    k.addEventListener('click', function () {
+      kareler.forEach(function (d) { d.setAttribute('aria-pressed', String(d === k)); });
+      if (k.dataset.tur === 'video') {
+        tlcResim.hidden = true;
+        tlcVideo.hidden = false;
+        tlcVideo.play().catch(function () {});
+      } else {
+        if (!tlcVideo.paused) durdur(tlcVideo);
+        tlcVideo.hidden = true;
+        tlcResim.src = k.dataset.src;
+        tlcResim.alt = k.dataset.yazi;
+        tlcResim.hidden = false;
+      }
+      sahneYazi.textContent = k.dataset.yazi;
+    });
+  });
+
+  // DiyetBütçem sunucusu ayakta mı
+  var durum = document.getElementById('api-durum');
+  var iptal = 'AbortController' in window ? new AbortController() : null;
+  var sure = setTimeout(function () { if (iptal) iptal.abort(); }, 7000);
+  fetch('https://api.ardayesilbas.com.tr/api/durum', { mode: 'no-cors', cache: 'no-store', signal: iptal ? iptal.signal : undefined })
+    .then(function () { durum.textContent = 'şu an çalışıyor'; durum.dataset.durum = 'acik'; })
+    .catch(function () { durum.textContent = 'şu an ulaşılamıyor'; durum.dataset.durum = 'kapali'; })
+    .then(function () { clearTimeout(sure); });
+})();
+</script>
+</body>
+</html>
