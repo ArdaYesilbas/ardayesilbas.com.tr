@@ -111,6 +111,7 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
 .kyk-serit{height:10px;background:var(--serit)}
 .kyk-duvar-alt{background:var(--boya);padding-block:clamp(56px,7vw,88px) clamp(72px,10vw,128px)}
 .kyk-ust{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.kyk-ust:has(> figure[hidden]){grid-template-columns:minmax(0,1fr)}
 .kyk h2{font-size:clamp(2.75rem,6.4vw,4.75rem);line-height:.95;font-weight:800;font-stretch:70%}
 .kyk-not{margin:12px 0 0;font-size:.9375rem;color:#4a5954}
 .kyk-soz{margin:30px 0 0;padding:2px 0 2px 18px;border-left:4px solid var(--serit)}
@@ -281,7 +282,7 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
           </blockquote>
           <p class="kyk-hedef">Hedefim, yurtta kalmış birinin oynarken “bu bende de oldu” demesi.</p>
         </div>
-        <figure class="video-kare">
+        <figure class="video-kare" id="kyk-video-kare" hidden>
           <video id="kyk-video" data-oto muted loop playsinline controls preload="metadata" poster="assets/kyk/kapak.webp">
             <source src="assets/kyk/oynanis.mp4" type="video/mp4">
           </video>
@@ -480,6 +481,17 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
     videolar.forEach(function (v) { videoIzleyici.observe(v); });
   }
 
+  // Video dosyası henüz sunucuda yoksa yerini boş göstermeyelim
+  function videoDurumu(v, varsa, yoksa) {
+    if (v.readyState >= 1) { varsa(); return; }
+    if (v.networkState === 3) { yoksa(); return; }
+    v.addEventListener('loadedmetadata', varsa, { once: true });
+    var kaynak = v.querySelector('source');
+    (kaynak || v).addEventListener('error', yoksa, { once: true });
+  }
+  var kykVideo = document.getElementById('kyk-video');
+  videoDurumu(kykVideo, function () { document.getElementById('kyk-video-kare').hidden = false; }, function () {});
+
   // The Last Candle: küçük resme basınca büyük ekranda göster
   var kareler = Array.prototype.slice.call(document.querySelectorAll('.kare'));
   var tlcVideo = document.getElementById('tlc-video');
@@ -501,6 +513,12 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
       }
       sahneYazi.textContent = k.dataset.yazi;
     });
+  });
+  videoDurumu(tlcVideo, function () {}, function () {
+    var videoKare = document.querySelector('.kare--video');
+    if (videoKare) videoKare.parentNode.hidden = true;
+    var ilkResim = document.querySelector('.kare:not(.kare--video)');
+    if (ilkResim) ilkResim.click();
   });
 
   // DiyetBütçem sunucusu ayakta mı
