@@ -43,6 +43,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.125rem;line-height:1.55;color:#1d2622;background:var(--yesil)}
 img,video{display:block;max-width:100%}
+[hidden]{display:none!important}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--odak,var(--gaga));outline-offset:3px}
 .ic{max-width:var(--genislik);margin:0 auto;padding-inline:var(--kenar)}
@@ -282,11 +283,11 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
           </blockquote>
           <p class="kyk-hedef">Hedefim, yurtta kalmış birinin oynarken “bu bende de oldu” demesi.</p>
         </div>
-        <figure class="video-kare" id="kyk-video-kare" hidden>
+        <figure class="video-kare" id="kyk-video-kare">
           <video id="kyk-video" data-oto muted loop playsinline controls preload="metadata" poster="assets/kyk/kapak.webp">
             <source src="assets/kyk/oynanis.mp4" type="video/mp4">
           </video>
-          <figcaption>Oynanış: Kayıt Haftası'nın ilk günü</figcaption>
+          <figcaption>Oynanış: karakter atölyesi ve Kayıt Haftası'nın ilk günü</figcaption>
         </figure>
       </div>
     </div>
@@ -341,15 +342,15 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
         <div class="tlc-sol">
         <figure class="sahne">
           <div class="sahne-ekran">
-            <video id="tlc-video" data-oto muted loop playsinline controls preload="metadata" poster="assets/tlc/town.webp">
+            <video id="tlc-video" data-oto muted loop playsinline controls preload="metadata" poster="assets/tlc/kapak.webp">
               <source src="assets/tlc/oynanis.mp4" type="video/mp4">
             </video>
             <img id="tlc-resim" src="assets/tlc/town.webp" width="960" height="540" alt="" hidden>
           </div>
-          <figcaption id="sahne-yazi">Oynanış</figcaption>
+          <figcaption id="sahne-yazi">Oynanış: açılış, Aethelgard ve Peder Aurelian</figcaption>
         </figure>
         <ul class="kareler" aria-label="Oyundan görüntüler">
-        <li><button type="button" class="kare kare--video" aria-pressed="true" data-tur="video" data-yazi="Oynanış"><img src="assets/tlc/title-kucuk.webp" width="320" height="180" alt="Oynanış videosu"></button></li>
+        <li><button type="button" class="kare kare--video" aria-pressed="true" data-tur="video" data-yazi="Oynanış: açılış, Aethelgard ve Peder Aurelian"><img src="assets/tlc/title-kucuk.webp" width="320" height="180" alt="Oynanış videosu"></button></li>
         <li><button type="button" class="kare" aria-pressed="false" data-src="assets/tlc/town.webp" data-yazi="Aethelgard kasabası"><img src="assets/tlc/town-kucuk.webp" width="320" height="180" alt="Aethelgard kasabası"></button></li>
         <li><button type="button" class="kare" aria-pressed="false" data-src="assets/tlc/cave.webp" data-yazi="Boğulmuş Bataklık: Çürük Sarnıçlar"><img src="assets/tlc/cave-kucuk.webp" width="320" height="180" alt="Boğulmuş Bataklık: Çürük Sarnıçlar"></button></li>
         <li><button type="button" class="kare" aria-pressed="false" data-src="assets/tlc/boss.webp" data-yazi="Boss dövüşü: Kemik Kanatlı İblis"><img src="assets/tlc/boss-kucuk.webp" width="320" height="180" alt="Boss dövüşü: Kemik Kanatlı İblis"></button></li>
@@ -481,16 +482,20 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
     videolar.forEach(function (v) { videoIzleyici.observe(v); });
   }
 
-  // Video dosyası henüz sunucuda yoksa yerini boş göstermeyelim
+  // Video dosyası yüklenemezse yerini boş göstermeyelim
   function videoDurumu(v, varsa, yoksa) {
-    if (v.readyState >= 1) { varsa(); return; }
-    if (v.networkState === 3) { yoksa(); return; }
-    v.addEventListener('loadedmetadata', varsa, { once: true });
+    var karar = false;
+    function evet() { if (!karar) { karar = true; varsa(); } }
+    function hayir() { if (!karar) { karar = true; yoksa(); } }
+    if (v.readyState >= 1) { evet(); return; }
+    v.addEventListener('loadedmetadata', evet, { once: true });
     var kaynak = v.querySelector('source');
-    (kaynak || v).addEventListener('error', yoksa, { once: true });
+    if (kaynak) kaynak.addEventListener('error', hayir, { once: true });
+    // Hata olayı bu betik çalışmadan önce gelmiş olabilir
+    setTimeout(function () { if (v.readyState < 1 && v.networkState === 3) hayir(); }, 4000);
   }
   var kykVideo = document.getElementById('kyk-video');
-  videoDurumu(kykVideo, function () { document.getElementById('kyk-video-kare').hidden = false; }, function () {});
+  videoDurumu(kykVideo, function () {}, function () { document.getElementById('kyk-video-kare').hidden = true; });
 
   // The Last Candle: küçük resme basınca büyük ekranda göster
   var kareler = Array.prototype.slice.call(document.querySelectorAll('.kare'));
