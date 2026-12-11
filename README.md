@@ -28,8 +28,13 @@ Sonra tarayıcıda `http://localhost:8000` adresine git.
 
 ## Yayınlama
 
-Plesk'te Dosya Yöneticisi → `httpdocs` → "URL ile dosya içe aktar" ile bu deponun zip'i alınıp açılır;
-var olan dosyaların üstüne yazılır.
+`main` dalına push etmek yeterli. GitHub'daki web kancası Plesk'e haber verir, Plesk depoyu çekip
+`httpdocs` klasörüne dağıtır (Plesk → ardayesilbas.com.tr → Git). Birkaç saniye sürer.
+
+Kanca bir gün çalışmazsa: Plesk → Git → "Şimdi çek", ardından "Şimdi dağıt".
+
+Depoda olmayan dosyalara (`App_Data`, `.user.ini` gibi Plesk'in kendi dosyaları) dokunulmaz. Depodan silinen
+bir dosya sunucudan da silinir.
 
 ## Lisanslar
 

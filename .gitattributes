@@ -1,0 +1,8 @@
+# Videolar, görseller ve yazı tipleri asla metin gibi işlenmesin
+# (Plesk sunucusu Windows; satır sonu dönüştürmesi ikili dosyaları bozmasın)
+*.mp4   binary
+*.webp  binary
+*.png   binary
+*.jpg   binary
+*.woff2 binary
+*.zip   binary
