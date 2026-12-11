@@ -28,7 +28,7 @@
 @font-face{font-family:"TLC Pixel";src:url(assets/fonts/tlc-pixel-10.woff2) format("woff2");font-weight:400;font-display:swap}
 
 :root{
-  /* Çerçeve: yeşilbaş ördeğinin renkleri */
+  /* Çerçeve */
   --yesil:#0E4B3B; --yesil-acik:#2A8A6D; --beyaz:#F3F5F1; --gaga:#E4B73E;
   /* KYK: yurt koridoru */
   --duvar:#ECEDE7; --boya:#93C5B8; --serit:#2F4F4A;
@@ -105,6 +105,8 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
 .video-kare{margin:0}
 .video-kare video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0f1a17}
 .video-kare figcaption{font-size:.9375rem;margin-top:10px}
+.kaynak{display:block;margin-top:6px;font-size:.8125rem;line-height:1.45;opacity:.78;max-width:60ch}
+.kaynak a{text-underline-offset:2px}
 
 /* KYK Simülatörü */
 .kyk{color:#17211e;--odak:var(--yesil)}
@@ -286,7 +288,7 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
           <video id="kyk-video" data-oto muted loop playsinline controls preload="metadata" poster="assets/kyk/kapak.webp">
             <source src="assets/kyk/oynanis.mp4" type="video/mp4">
           </video>
-          <figcaption>Oynanış: karakter atölyesi ve Kayıt Haftası'nın ilk günü</figcaption>
+          <figcaption>Oynanış: karakter atölyesi ve Kayıt Haftası'nın ilk günü<small class="kaynak">Seslerin bir kısmı: “Oculus Audio Pack 01”, Oculus VR, LLC, <a href="https://creativecommons.org/licenses/by/4.0/deed.tr">CC BY 4.0</a> (kesildi ve başka kayıtlarla birleştirildi); Kenney ve rubberduck, CC0.</small></figcaption>
         </figure>
       </div>
     </div>
@@ -357,6 +359,7 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
         <li><button type="button" class="kare" aria-pressed="false" data-src="assets/tlc/shop.webp" data-yazi="Olive'in dükkânı"><img src="assets/tlc/shop-kucuk.webp" width="320" height="180" alt="Olive'in dükkânı"></button></li>
         <li><button type="button" class="kare" aria-pressed="false" data-src="assets/tlc/seal.webp" data-yazi="Mühürlü kat: dökümhanenin ısısı ve su teknesi"><img src="assets/tlc/seal-kucuk.webp" width="320" height="180" alt="Mühürlü kat: dökümhanenin ısısı ve su teknesi"></button></li>
       </ul>
+        <p class="kaynak">Grafiklerin bir kısmı: Pixel_Poem (2D Pixel Dungeon Asset Pack, Enemy Animations Set), Kenney (Tiny Dungeon, CC0) ve Kyrise (16x16 RPG Icon Pack, <a href="https://creativecommons.org/licenses/by/4.0/deed.tr">CC BY 4.0</a>). Yazı tipi: TakWolf'un Fusion Pixel Font'undan türetilen TLC Pixel, OFL. Müzikler oyun için bestelendi.</p>
         </div>
         <div class="tlc-metin">
           <p>Godot 4 ile yaptığım, hikâye odaklı, yukarıdan bakışlı 2D piksel aksiyon-macera oyunu. Şövalye Gideon, Sonsuz Sükût Günü'nden önce kutsal mumlar için balmumu bulmak üzere mühürlü Madenciler Mağarası'na iniyor. Her dönüşünde kasaba biraz daha değişiyor; gerçek, mağaranın en dibinde bekliyor.</p>
