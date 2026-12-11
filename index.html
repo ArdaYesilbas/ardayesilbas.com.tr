@@ -200,6 +200,11 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
 .alt p{max-width:36em;margin:18px 0 0}
 .alt a{text-decoration-color:var(--gaga);text-decoration-thickness:2px}
 .telif{margin-top:56px!important;font-size:.875rem;color:rgba(243,245,241,.6)}
+.kanallar{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.kanallar li{display:flex;flex-direction:column;gap:4px;border-top:2px solid rgba(243,245,241,.25);padding-top:12px;min-width:0}
+.kanallar span{font-size:.875rem;font-weight:700;color:rgba(243,245,241,.7)}
+.kanallar a{font-size:clamp(1.125rem,1.8vw,1.375rem);font-weight:650;overflow-wrap:anywhere}
+@media (max-width:760px){.kanallar{grid-template-columns:minmax(0,1fr)}}
 
 @media (max-width:960px){
   .kyk-ust,.kyk-alt,.tlc-govde,.db-izgara{grid-template-columns:minmax(0,1fr)}
@@ -438,7 +443,12 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
 <footer id="iletisim" class="alt">
   <div class="ic">
     <h2>İletişim</h2>
-    <p>Kodlarım ve projelerimin son hali GitHub'da: <a href="https://github.com/ArdaYesilbas">github.com/ArdaYesilbas</a></p>
+    <p>Staj, proje ya da oyunlarım hakkında yazabilirsin.</p>
+    <ul class="kanallar">
+      <li><span>E-posta</span><a class="eposta" data-k="ardayesilbas2424" data-a="gmail.com" href="#iletisim">ardayesilbas2424 [at] gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/arda-ye%C5%9Filba%C5%9F-640602389/">Arda Yeşilbaş</a></li>
+      <li><span>GitHub</span><a href="https://github.com/ArdaYesilbas">ArdaYesilbas</a></li>
+    </ul>
     <p class="telif">© 2026 Arda Yeşilbaş</p>
   </div>
 </footer>
@@ -449,17 +459,21 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
 
   // Menüde, ekranda olan bölümü işaretle
   var menu = Array.prototype.slice.call(document.querySelectorAll('.ust ul a'));
+  function isaretle(id) {
+    menu.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  // İletişim kısa olduğu için ekranın ortasına gelmeyebilir: sayfanın sonundaysak onu işaretle
+  function sondaMi() { return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4; }
   if ('IntersectionObserver' in window) {
     var bolumIzleyici = new IntersectionObserver(function (girdiler) {
-      girdiler.forEach(function (g) {
-        if (!g.isIntersecting) return;
-        menu.forEach(function (a) {
-          if (a.getAttribute('href') === '#' + g.target.id) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-      });
+      if (sondaMi()) { isaretle('iletisim'); return; }
+      girdiler.forEach(function (g) { if (g.isIntersecting) isaretle(g.target.id); });
     }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('main > section[id], footer[id]').forEach(function (b) { bolumIzleyici.observe(b); });
+    window.addEventListener('scroll', function () { if (sondaMi()) isaretle('iletisim'); }, { passive: true });
   }
 
   // Videolar: ekrana gelince sessiz oynar, çıkınca durur; kullanıcı durdurduysa dokunmaz
@@ -526,6 +540,14 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
     var ilkResim = document.querySelector('.kare:not(.kare--video)');
     if (ilkResim) ilkResim.click();
   });
+
+  // E-posta adresi sayfada düz yazı olarak durmasın (adres toplayan botlara karşı)
+  var eposta = document.querySelector('.eposta');
+  if (eposta) {
+    var adres = eposta.dataset.k + '@' + eposta.dataset.a;
+    eposta.href = 'mailto:' + adres;
+    eposta.textContent = adres;
+  }
 
   // DiyetBütçem sunucusu ayakta mı
   var durum = document.getElementById('api-durum');
