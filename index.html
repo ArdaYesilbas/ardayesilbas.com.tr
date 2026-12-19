@@ -160,6 +160,18 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
 .kare:hover img,.kare[aria-pressed="true"] img{opacity:1}
 .kare[aria-pressed="true"]{border-color:var(--kor)}
 .kare--video::after{content:"";position:absolute;left:50%;top:50%;margin:-11px 0 0 -7px;border:11px solid transparent;border-left:17px solid var(--parsomen);border-right:0;filter:drop-shadow(0 1px 2px #000)}
+/* İndirme düğmesi: köşeleri kırpık piksel düğme, mum ışığı renginde */
+.indir{margin-top:28px}
+.indir-dugme{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:12px;padding:14px 24px 13px 20px;color:var(--gece);text-decoration:none;font-family:"TLC Pixel",ui-monospace,monospace;font-size:20px;line-height:1}
+.indir-dugme::before,.indir-dugme::after{content:"";position:absolute;inset:0;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.indir-dugme::before{z-index:-1;background:var(--kor)}
+.indir-dugme::after{z-index:-2;transform:translateY(4px);background:#9C5A1F}
+.indir-dugme:hover::before{background:#F7B45C}
+.indir-dugme:active{transform:translateY(3px)}
+.indir-dugme:active::after{transform:translateY(1px)}
+.indir-dugme svg{flex:none;width:20px;height:20px;fill:currentColor;shape-rendering:crispEdges}
+.indir-bilgi{margin:18px 0 0;max-width:34em}
+.indir-not{margin:8px 0 0;max-width:36em;font-size:.875rem;line-height:1.5;color:var(--kul)}
 
 /* DiyetBütçem */
 .db{background:var(--tezgah);color:#1b291c;--odak:var(--taze-koyu);padding-block:clamp(72px,10vw,136px)}
@@ -368,6 +380,11 @@ main > section[id],footer[id]{scroll-margin-top:var(--ust-h)}
         </div>
         <div class="tlc-metin">
           <p>Godot 4 ile yaptığım, hikâye odaklı, yukarıdan bakışlı 2D piksel aksiyon-macera oyunu. Şövalye Gideon, Sonsuz Sükût Günü'nden önce kutsal mumlar için balmumu bulmak üzere mühürlü Madenciler Mağarası'na iniyor. Her dönüşünde kasaba biraz daha değişiyor; gerçek, mağaranın en dibinde bekliyor.</p>
+          <div class="indir">
+            <a class="indir-dugme" href="indir/TheLastCandle-1.1.2-Windows.zip" download type="application/zip"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M4 0h2v3H4zM2 3h6v1H2zM3 4h4v1H3zM4 5h2v1H4zM0 7h1v2H0zM9 7h1v2H9zM0 9h10v1H0z"/></svg>Oyunu indir</a>
+            <p class="indir-bilgi">Windows 10 ve 11 (64 bit) için, sürüm 1.1.2, 64&nbsp;MB. Zip'i bir klasöre çıkarıp içindeki TheLastCandle.exe dosyasını açman yeterli; kurulum yok.</p>
+            <p class="indir-not">Oyun dijital olarak imzalı olmadığı için Windows ilk açılışta “Windows kişisel bilgisayarınızı korudu” diyebilir. “Ek bilgi”ye, ardından “Yine de çalıştır”a bas.</p>
+          </div>
           <ul class="madde">
             <li>Dört derinlik, mühürlü katlar ve Katakomplar</li>
             <li>Her biri farklı oynanan altı boss ve dört gizli muhafız</li>

@@ -14,6 +14,7 @@ favicon.svg         Sekme simgesi
 assets/fonts/       Yazı tipleri (alt kümesi alınmış woff2) ve LISANSLAR.txt
 assets/tlc/         The Last Candle görselleri ve oynanış videosu
 assets/kyk/         KYK Simülatörü oynanış videosu ve kapak görseli
+indir/              The Last Candle'ın indirilen zip'i (oyun, OKU_BENI, README, CREDITS, lisanslar)
 ```
 
 ## Bilgisayarda açmak
