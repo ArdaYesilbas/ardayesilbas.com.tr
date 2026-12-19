@@ -34,6 +34,10 @@ Sonra tarayıcıda `http://localhost:8000` adresine git.
 
 Kanca bir gün çalışmazsa: Plesk → Git → "Şimdi çek", ardından "Şimdi dağıt".
 
+Sunucu Windows olduğu için, o an indirilen bir dosya (örneğin oyunun zip'i) değiştirilemez: dağıtım eski
+dosyayı siler ama yenisini yazamaz, bağlantı 404 verir. Böyle olursa boş bir giriş push etmek
+(`git commit --allow-empty`) yeniden dağıtımı başlatır ve dosya geri gelir.
+
 Depoda olmayan dosyalara (`App_Data`, `.user.ini` gibi Plesk'in kendi dosyaları) dokunulmaz. Depodan silinen
 bir dosya sunucudan da silinir.
 
