@@ -25,6 +25,9 @@ indir/              The Last Candle'ın indirilen zip'i (oyun, OKU_BENI, README,
 Her projenin tam ekran bir sahnesi var ve sayfa kaydırıldıkça ilerliyor: yurt odası dağılıp toplanıyor, mum
 küplerden birleşip yanıyor, market fişi açılıyor. Mum, oyundaki 32x48 piksellik çizimin ölçülerinden kuruldu.
 
+Renkler: bütün sayfa tek palette (`index.html` başındaki `:root`): koyu yeşil zemin, krem yazı, bal rengi vurgu.
+Sahneler ve 3B nesneler de aynı renkleri kullanır; sahneden sahneye renk değil ışık değişir.
+
 Katman sırası: `.arka` (zemin ve dev yazı), `#tuval` (3B), `.on` (metin), `.detay` (ayrıntılar). Bilgisayarında
 "hareketi azalt" ayarı açık olanlar sahneleri tamamlanmış halde, hareketsiz görür. WebGL yoksa sayfa 3B olmadan açılır.
 
@@ -36,7 +39,7 @@ npm install
 npm run yap
 ```
 
-Ardından `index.html` içindeki iki `sahne.js?v=1` adresinin numarasını artır ki tarayıcılar yenisini alsın.
+Ardından `index.html` içindeki iki `sahne.js?v=2` adresinin numarasını artır ki tarayıcılar yenisini alsın.
 
 ## Bilgisayarda açmak
 

@@ -1,6 +1,6 @@
 // ardayesilbas.com.tr: kaydırmaya bağlı üç boyutlu sahneler (three.js)
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Object3D, Color, Vector3,
+  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Object3D, Color, Vector3, Points, PointsMaterial, BufferGeometry, BufferAttribute, AdditiveBlending,
   BoxGeometry, CylinderGeometry, LatheGeometry, PlaneGeometry, Vector2,
   MeshStandardMaterial, MeshBasicMaterial, DirectionalLight, PointLight, HemisphereLight,
   PMREMGenerator, CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping, PCFShadowMap, DoubleSide, DynamicDrawUsage
@@ -21,10 +21,10 @@ const mat = (renk, r = .7, m = 0, ek = {}) => new MeshStandardMaterial({ color: 
 function yurtOdasi() {
   const g = new Group(), parcalar = [];
   const M = {
-    krem: mat('#F1F1E8', .9), nane: mat('#7FBBAB', .85), serit: mat('#2F4F4A', .8), zemin: mat('#CFC8B8', .55),
-    celik: mat('#33524D', .35, .35), yatak: mat('#F4F2EA', .95), battaniye: mat('#C8452F', .95), battaniye2: mat('#D9A02B', .95),
-    ahsap: mat('#C99A62', .6), dolap: mat('#B9C6C6', .4, .3), koyu: mat('#22302D', .5), bavul: mat('#E4B73E', .45),
-    cam: mat('#BFE3EE', .15, 0, { emissive: '#9fd4ea', emissiveIntensity: .55 }), kagit: mat('#fff', .9), kirmizi: mat('#B3261E', .6)
+    krem: mat('#A7D0BE', .9), nane: mat('#2F8169', .85), serit: mat('#E8992C', .8), zemin: mat('#D8CDB4', .6),
+    celik: mat('#0F4A3A', .35, .3), yatak: mat('#F7EFDC', .95), battaniye: mat('#E8952A', .95), battaniye2: mat('#1F7A60', .95),
+    ahsap: mat('#D09A55', .6), dolap: mat('#7FB3A0', .4, .25), koyu: mat('#0C2C23', .5), bavul: mat('#EA9A2E', .5),
+    cam: mat('#FFE3A6', .15, 0, { emissive: '#F3B24C', emissiveIntensity: .7 }), kagit: mat('#F7EFDC', .9), kirmizi: mat('#D98A2B', .6)
   };
   const kutu = (w, h, d, m, x, y, z, r = .02) => {
     const e = new Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), m);
@@ -75,7 +75,7 @@ function yurtOdasi() {
   const ekran = kutu(.42, .28, .015, M.koyu, .78, .95, -1.42); ekran.rotation.x = -.22;
   const ekranIc = kutu(.38, .24, .01, new MeshStandardMaterial({ color: '#0E4B3B', emissive: '#2A8A6D', emissiveIntensity: .7 }), .78, .953, -1.408); ekranIc.rotation.x = -.22;
   parca([kutu(.42, .02, .28, M.koyu, .78, .8, -1.25), ekran, ekranIc], [.7, 1.0, .4], 1);
-  const abajur = new Mesh(new CylinderGeometry(.045, .13, .15, 28, 1, true), mat('#C8452F', .5, 0, { side: DoubleSide })); abajur.position.set(1.36, 1.17, -1.32); abajur.castShadow = true;
+  const abajur = new Mesh(new CylinderGeometry(.045, .13, .15, 28, 1, true), mat('#EA9A2E', .5, 0, { side: DoubleSide })); abajur.position.set(1.36, 1.17, -1.32); abajur.castShadow = true;
   const ampul = boru(.035, .05, new MeshBasicMaterial({ color: '#FFE2A8' }), 1.36, 1.12, -1.32); ampul.castShadow = false;
   parca([boru(.08, .025, M.koyu, 1.36, .803, -1.42), boru(.012, .38, M.koyu, 1.36, .98, -1.42), abajur, ampul], [1.2, .9, .1], 1);
   const bardak = new Mesh(new LatheGeometry([[0, 0], [.034, 0], [.038, .02], [.027, .055], [.04, .1]].map(a => new Vector2(...a)), 24), mat('#A33A12', .1, 0, { transparent: true, opacity: .9, side: DoubleSide })); bardak.position.set(1.09, .805, -1.1); bardak.castShadow = true;
@@ -86,7 +86,7 @@ function yurtOdasi() {
   parca([kutu(.52, .66, .26, M.bavul, 1.05, .39, .55, .06), kutu(.54, .035, .27, M.koyu, 1.05, .3, .55), kutu(.54, .035, .27, M.koyu, 1.05, .5, .55), kutu(.2, .05, .04, M.koyu, 1.05, .76, .55), boru(.04, .05, M.koyu, .87, .03, .55), boru(.04, .05, M.koyu, 1.23, .03, .55)], [1.0, .3, .9], .9);
   const terlik = (x, z, r) => { const a = new Group(); a.add(kutu(.1, .03, .26, M.koyu, 0, .015, 0, .014), kutu(.11, .05, .09, M.kirmizi, 0, .045, .05, .02)); a.position.set(x, 0, z); a.rotation.y = r; return a; };
   parca([terlik(-.35, .35, .3)], [.1, .4, 1.3], 2); parca([terlik(-.2, .52, .9)], [.4, .7, 1.3], 2);
-  parca([kutu(1.05, .015, .8, mat('#D8DED4', 1), .1, .008, .25, .007)], [.1, -.5, .9], .4);
+  parca([kutu(1.05, .015, .8, mat('#2F8169', 1), .1, .008, .25, .007)], [.1, -.5, .9], .4);
   parcalar.forEach(q => { q.p.children.forEach(ch => { ch.position.y -= 1; }); });
   const lamba = new PointLight('#FFC67A', 0, 0, 2); lamba.position.set(1.36, .05, -1.2); g.add(lamba);
   return {
@@ -107,7 +107,7 @@ function mum() {
   const g = new Group(), ic = new Group(); g.add(ic);
   const yari = y => { if (y < 1) return 0; if (y <= 10) return [0, .8, 1.2, 1.4, 1.9, 2.2, 2.6, 2.7, 2.7, 3.1, 2.9][y]; if (y === 11) return 5.6; if (y === 12) return 7; if (y < 40) return 7.6; if (y === 40) return 8.4; if (y === 41) return 10.2; if (y < 46) return 11.4; if (y === 46) return 10.4; return 9.6; };
   const govde = [], alev = [];
-  const kirmizi = ['#C9564A', '#B8423A', '#A5342F', '#942A2B', '#7F2226'], demir = ['#7A727C', '#57505C', '#453F4A', '#2F2A35'];
+  const kirmizi = ['#FFCB66', '#FBC057', '#F0A033', '#EA972B', '#E38E24'], demir = ['#3E8F76', '#23694F', '#185440', '#0F3D2F'];
   for (let y = 1; y < 48; y++) {
     const r = yari(y), ru = y === 11 ? 0 : yari(y - 1), ra = y === 10 || y === 47 ? 0 : yari(y + 1);
     for (let x = -12; x <= 12; x++) for (let z = -12; z <= 12; z++) {
@@ -120,7 +120,7 @@ function mum() {
       else {
         // Akan mum: açıya göre değişen uzunlukta açık renkli damlalar
         const ak = 15 + 9 * Math.abs(Math.sin(a * 2.5 + 1)) + 7 * Math.abs(Math.sin(a * 4 + .4));
-        renk = y <= 12 && d < r - 1.6 ? (d < 1.5 ? '#1e1414' : '#E07050') : kirmizi[y < ak ? (rast() < .5 ? 0 : 1) : 2 + Math.floor(rast() * 2.4)];
+        renk = y <= 12 && d < r - 1.6 ? (d < 1.5 ? '#1e1414' : '#FFE9B0') : kirmizi[y < ak ? (rast() < .5 ? 0 : 1) : 2 + Math.floor(rast() * 2.4)];
       }
       govde.push([x, y, z, renk]);
     }
@@ -133,11 +133,13 @@ function mum() {
   const rk = new Color();
   const bilgi = govde.map((v, i) => { gm.setColorAt(i, rk.set(v[3])); const a = rast() * 6.283, R = 16 + rast() * 34; return { x: v[0], y: 24 - v[1], z: v[2], sx: Math.cos(a) * R, sy: (rast() - .5) * 62, sz: Math.sin(a) * R * .7, gec: (v[1] / 48) * -.45 + .45 + rast() * .12, d: rast() * 6 }; });
   alev.forEach((v, i) => am.setColorAt(i, rk.set(v[3] > .78 ? '#EC5C22' : v[3] > .5 ? '#FFA030' : v[1] > 5 ? '#FFFAD2' : '#FFDE60')));
+  // Işıma küpün kendi rengiyle çarpılır: balmumu parlar, yeşil tabak parlamaz
+  gm.material.onBeforeCompile = g => { g.fragmentShader = g.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= vColor.rgb * vColor.r;'); };
   ic.add(gm, am);
   const isik = new PointLight('#FF9A3C', 0, 0, 1.6); isik.position.set(0, 21, 5); ic.add(isik);
   const o = new Object3D(); let son = -1;
   return {
-    g, boy: 48, isikta(k) { gm.material.color.setScalar(k); },
+    g, boy: 48, isikta(k, e) { gm.material.color.setScalar(k); gm.material.emissive.set('#FFA040'); gm.material.emissiveIntensity = e; },
     // b: birleşme 0-1, y: alev 0-1
     guncelle(b, y, t, olcek) {
       if (b !== son || b < 1) {
@@ -168,7 +170,7 @@ function fis() {
   const W = 1.5, L = 3.12, N = 170, g = new Group();
   const c = document.createElement('canvas'); c.width = 768; c.height = Math.round(768 * L / W); const x = c.getContext('2d');
   const ciz = () => {
-    x.clearRect(0, 0, c.width, c.height); x.fillStyle = '#FDFDFA'; x.beginPath(); x.moveTo(0, 0); x.lineTo(768, 0); x.lineTo(768, c.height - 22);
+    x.clearRect(0, 0, c.width, c.height); x.fillStyle = '#FBF5E6'; x.beginPath(); x.moveTo(0, 0); x.lineTo(768, 0); x.lineTo(768, c.height - 22);
     for (let i = 24; i >= 0; i--) { x.lineTo(i * 32 - 0, c.height - 22); if (i) x.lineTo(i * 32 - 16, c.height); } x.fill();
     x.fillStyle = '#10130f'; const F = '"Plex Mono",monospace'; let y = 120;
     const orta = (s, f) => { x.font = f; x.textAlign = 'center'; x.fillText(s, 384, y); };
@@ -178,7 +180,7 @@ function fis() {
     satir('Listede', '', 1); satir('60 g kinoa', '35,15'); satir('150 g hindi göğsü', '79,19'); satir('150 g somon', '149,70'); satir('Toplam', '264,04', 1); y += 12; cizgi();
     satir('Yerine', '', 1); satir('60 g bulgur', '3,00'); satir('150 g tavuk göğsü', '49,35'); satir('150 g hamsi', '59,70'); satir('Toplam', '112,05', 1); y += 12; cizgi();
     y += 44; x.font = '600 76px ' + F; x.textAlign = 'left'; x.fillText('Fark', 58, y); x.textAlign = 'right'; x.fillText('151,99 ₺', 710, y); y += 100;
-    x.fillStyle = '#1B5E20'; x.fillRect(58, y - 30, 652, 118); x.fillStyle = '#fff'; orta2();
+    x.fillStyle = '#0E4B3B'; x.fillRect(58, y - 30, 652, 118); x.fillStyle = '#fff'; orta2();
     function orta2() { x.font = '600 38px ' + F; x.textAlign = 'center'; x.fillText('Miktar aynı, grup aynı', 384, y + 42); }
     x.fillStyle = '#22251f'; y += 150; let i = 90; tohum = 99; while (i < 676) { const w = 3 + Math.floor(rast() * 4) * 3; x.fillRect(i, y, w, 120); i += w + 4 + Math.floor(rast() * 3) * 3; }
   };
@@ -211,13 +213,19 @@ export function baslat(tuval, azHareket) {
   cizici.shadowMap.enabled = true; cizici.shadowMap.type = PCFShadowMap;
   const sahne = new Scene(), kam = new PerspectiveCamera(24, 1, .1, 60), UZ = 14; kam.position.z = UZ;
   const pm = new PMREMGenerator(cizici); sahne.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
-  const gok = new HemisphereLight('#ffffff', '#8aa79c', .5), anahtar = new DirectionalLight('#fff3e0', 2.4), kenar = new DirectionalLight('#9fc4ff', .6);
+  const gok = new HemisphereLight('#ffffff', '#8aa79c', .5), anahtar = new DirectionalLight('#fff3e0', 2.4), kenar = new DirectionalLight('#8FE0BE', .6);
   anahtar.position.set(5, 7, 8); anahtar.castShadow = true; anahtar.shadow.mapSize.set(2048, 2048); anahtar.shadow.bias = -.0004; anahtar.shadow.normalBias = .02;
   Object.assign(anahtar.shadow.camera, { left: -6, right: 6, top: 4, bottom: -4, near: 1, far: 26 });
   kenar.position.set(-6, 3, -5); sahne.add(gok, anahtar, kenar);
   const oda = yurtOdasi(), m = mum(), f = fis(); sahne.add(oda.g, m.g, f.g);
   document.fonts.load('600 20px "Plex Mono"', 'DİÜ₺').then(() => f.yenile()).catch(() => {});
   document.fonts.load('400 20px "Plex Mono"', 'ğş').then(() => f.yenile()).catch(() => {});
+
+  // Işık tozları: her sahnede aynı bal rengi, kaydırdıkça nesnelerden daha yavaş akar
+  const TN = 90, tz = [...Array(TN)].map(() => ({ x: rast() - .5, y: rast(), z: (rast() - .5) * 6, h: .25 + rast() * .75, f: rast() * 6.28 }));
+  const tc = document.createElement('canvas'); tc.width = tc.height = 32; { const q = tc.getContext('2d'), gr = q.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#fff'); gr.addColorStop(.35, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = gr; q.fillRect(0, 0, 32, 32); }
+  const tg = new BufferGeometry(); tg.setAttribute('position', new BufferAttribute(new Float32Array(TN * 3), 3));
+  const toz = new Points(tg, new PointsMaterial({ map: new CanvasTexture(tc), color: '#F3B24C', size: .12, transparent: true, opacity: .85, depthWrite: false, blending: AdditiveBlending })); toz.frustumCulled = false; sahne.add(toz);
 
   const el = id => document.getElementById(id), B = { kyk: el('kyk'), tlc: el('the-last-candle'), db: el('diyetbutcem') };
   const vuruslar = [...document.querySelectorAll('.vurus')].map(e => ({ k: e.dataset.sahne, ps: [...e.children], es: [...e.children].map(q => +q.dataset.p), n: 0 }));
@@ -278,7 +286,7 @@ export function baslat(tuval, azHareket) {
         m.g.rotation.set(.16 + fare.y * .12, p * 2.6 + t * .08 + fare.x * .5, 0);
         B.tlc.style.setProperty('--isik', y.toFixed(3));
       }
-      m.isikta(gece ? 1 : .62); m.guncelle(b, y, t, ol);
+      m.isikta(gece ? 1 : .8, gece ? .62 * y : .3); m.guncelle(b, y, t, ol);
     }
     if (f.g.visible) {
       let a;
@@ -287,13 +295,15 @@ export function baslat(tuval, azHareket) {
         f.g.rotation.set(-.06 + fare.y * .15, -.42 + fare.x * .5, -.05);
       } else {
         const p = yv.db; a = azHareket ? 1 : yum(dilim(p, 0, .72));
-        dar ? koy(f, G * .5, Y * .48 + D.db.o, Y * .36) : koy(f, G * .84, Y * .52 + D.db.o, Math.min(Y * .84, G * .5));
+        dar ? koy(f, G * .5, Y * .48 + D.db.o, Y * .36) : koy(f, G * .85, Y * .52 + D.db.o, Math.min(Y * .84, G * .5));
         f.g.rotation.set(-.04 + fare.y * .12, ara(-.75, -.2, a) + fare.x * .4, ara(.1, .035, a));
         if (sayac) { const v = ara(264.04, 112.05, yum(dilim(p, .3, .74))).toFixed(2).replace('.', ','); if (sayac.textContent !== v) sayac.textContent = v; }
       }
       f.guncelle(a, t);
     }
-    sahne.environmentIntensity = gece ? .13 : .55; gok.intensity = gece ? .12 : .5; anahtar.intensity = gece ? .35 : 2.4; kenar.intensity = gece ? 1.3 : .6;
+    { const p = tg.attributes.position, gh = G * wp * 1.25, yh = Yc * wp * 1.25;
+      tz.forEach((q, i) => { let y = (q.y + t * .012 * q.h + s * wp * .35 * q.h / yh) % 1; p.setXYZ(i, q.x * gh + Math.sin(t * .3 * q.h + q.f) * .15, (y - .5) * yh, q.z); }); p.needsUpdate = true; }
+    sahne.environmentIntensity = gece ? .13 : .55; gok.intensity = gece ? .12 : .5; anahtar.intensity = gece ? .35 : 2.4; kenar.intensity = gece ? 1.1 : .5; kenar.color.set(gece ? '#FFD9A0' : '#8FE0BE');
     cizici.render(sahne, kam);
   }
   olc();
