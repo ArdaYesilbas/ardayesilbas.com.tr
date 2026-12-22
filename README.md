@@ -15,7 +15,7 @@ favicon.svg         Sekme simgesi
 assets/fonts/       Yazı tipleri (alt kümesi alınmış woff2) ve LISANSLAR.txt
 assets/tlc/         The Last Candle görselleri ve oynanış videosu
 assets/kyk/         KYK Simülatörü oynanış videosu ve kapak görseli
-assets/sahne.js     Üç boyutlu sahneler: kaynak/sahne.js'in three.js ile paketlenmiş hali (elle düzenleme)
+assets/sahne.js     Üç boyutlu sahneler: kaynak/ klasörünün three.js ve Lenis ile paketlenmiş hali (elle düzenleme)
 kaynak/             Sahnelerin kaynağı ve paketleme ayarı
 indir/              The Last Candle'ın indirilen zip'i (oyun, OKU_BENI, README, CREDITS, lisanslar)
 ```
@@ -31,7 +31,10 @@ Sahneler ve 3B nesneler de aynı renkleri kullanır; sahneden sahneye renk deği
 Katman sırası: `.arka` (zemin ve dev yazı), `#tuval` (3B), `.on` (metin), `.detay` (ayrıntılar). Bilgisayarında
 "hareketi azalt" ayarı açık olanlar sahneleri tamamlanmış halde, hareketsiz görür. WebGL yoksa sayfa 3B olmadan açılır.
 
-Değiştirmek için `kaynak/sahne.js`'i düzenle, sonra:
+Yurt odası sürüklenince döner; lamba, dolap ve bavul dokununca tepki verir. Kaydırmayı Lenis yumuşatır, büyük
+yazılar ve listeler ekrana girerken belirir. Bu ikisi `kaynak/giris.js` içinde.
+
+Değiştirmek için `kaynak/` içindeki dosyaları düzenle, sonra:
 
 ```
 cd kaynak
@@ -39,7 +42,7 @@ npm install
 npm run yap
 ```
 
-Ardından `index.html` içindeki iki `sahne.js?v=2` adresinin numarasını artır ki tarayıcılar yenisini alsın.
+Ardından `index.html` içindeki iki `sahne.js?v=3` adresinin numarasını artır ki tarayıcılar yenisini alsın.
 
 ## Bilgisayarda açmak
 
@@ -67,5 +70,5 @@ bir dosya sunucudan da silinir.
 
 ## Lisanslar
 
-three.js: MIT, © Three.js Authors (bildirim `assets/sahne.js` dosyasının sonunda). Yazı tiplerinin lisansları `assets/fonts/LISANSLAR.txt` dosyasında. The Last Candle görselleri ve yazı tipi oyunun
+three.js: MIT, © Three.js Authors; Lenis: MIT, © darkroom.engineering (bildirim `assets/sahne.js` dosyasının sonunda). Yazı tiplerinin lisansları `assets/fonts/LISANSLAR.txt` dosyasında. The Last Candle görselleri ve yazı tipi oyunun
 kendi deposundan alınmıştır.

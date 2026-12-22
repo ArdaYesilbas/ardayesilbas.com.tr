@@ -2,8 +2,13 @@
   "name": "ardayesilbas-sahne",
   "private": true,
   "scripts": {
-    "yap": "esbuild sahne.js --bundle --minify --format=esm --target=es2020 --outfile=../assets/sahne.js"
+    "yap": "esbuild giris.js --bundle --minify --format=esm --target=es2020 --outfile=../assets/sahne.js"
   },
-  "dependencies": { "three": "0.188.0" },
-  "devDependencies": { "esbuild": "0.28.2" }
+  "dependencies": {
+    "three": "0.188.0",
+    "lenis": "1.3.32"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }
