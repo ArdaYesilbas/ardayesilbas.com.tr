@@ -2,7 +2,8 @@
 
 Arda Yeşilbaş'ın kişisel sitesi: tek sayfada üç proje (KYK Simülatörü, The Last Candle, DiyetBütçem).
 
-Site düz HTML, CSS ve biraz JavaScript'ten oluşur; derleme adımı yoktur. Turkticaret'teki Windows Plesk
+Site düz HTML, CSS ve JavaScript'ten oluşur. Sayfanın kendisinde derleme adımı yoktur; yalnızca üç boyutlu
+sahneler (`assets/sahne.js`) `kaynak/` klasöründen üretilir. Turkticaret'teki Windows Plesk
 sunucusunda `httpdocs` klasöründen yayınlanır.
 
 ## Klasörler
@@ -14,8 +15,28 @@ favicon.svg         Sekme simgesi
 assets/fonts/       Yazı tipleri (alt kümesi alınmış woff2) ve LISANSLAR.txt
 assets/tlc/         The Last Candle görselleri ve oynanış videosu
 assets/kyk/         KYK Simülatörü oynanış videosu ve kapak görseli
+assets/sahne.js     Üç boyutlu sahneler: kaynak/sahne.js'in three.js ile paketlenmiş hali (elle düzenleme)
+kaynak/             Sahnelerin kaynağı ve paketleme ayarı
 indir/              The Last Candle'ın indirilen zip'i (oyun, OKU_BENI, README, CREDITS, lisanslar)
 ```
+
+## Üç boyutlu sahneler
+
+Her projenin tam ekran bir sahnesi var ve sayfa kaydırıldıkça ilerliyor: yurt odası dağılıp toplanıyor, mum
+küplerden birleşip yanıyor, market fişi açılıyor. Mum, oyundaki 32x48 piksellik çizimin ölçülerinden kuruldu.
+
+Katman sırası: `.arka` (zemin ve dev yazı), `#tuval` (3B), `.on` (metin), `.detay` (ayrıntılar). Bilgisayarında
+"hareketi azalt" ayarı açık olanlar sahneleri tamamlanmış halde, hareketsiz görür. WebGL yoksa sayfa 3B olmadan açılır.
+
+Değiştirmek için `kaynak/sahne.js`'i düzenle, sonra:
+
+```
+cd kaynak
+npm install
+npm run yap
+```
+
+Ardından `index.html` içindeki iki `sahne.js?v=1` adresinin numarasını artır ki tarayıcılar yenisini alsın.
 
 ## Bilgisayarda açmak
 
@@ -43,5 +64,5 @@ bir dosya sunucudan da silinir.
 
 ## Lisanslar
 
-Yazı tiplerinin lisansları `assets/fonts/LISANSLAR.txt` dosyasında. The Last Candle görselleri ve yazı tipi oyunun
+three.js: MIT, © Three.js Authors (bildirim `assets/sahne.js` dosyasının sonunda). Yazı tiplerinin lisansları `assets/fonts/LISANSLAR.txt` dosyasında. The Last Candle görselleri ve yazı tipi oyunun
 kendi deposundan alınmıştır.

@@ -1,0 +1,9 @@
+{
+  "name": "ardayesilbas-sahne",
+  "private": true,
+  "scripts": {
+    "yap": "esbuild sahne.js --bundle --minify --format=esm --target=es2020 --outfile=../assets/sahne.js"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
