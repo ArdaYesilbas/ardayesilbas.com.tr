@@ -34,6 +34,10 @@ Katman sırası: `.arka` (zemin ve dev yazı), `#tuval` (3B), `.on` (metin), `.d
 Yurt odası sürüklenince döner; lamba, dolap ve bavul dokununca tepki verir. Kaydırmayı Lenis yumuşatır, büyük
 yazılar ve listeler ekrana girerken belirir. Bu ikisi `kaynak/giris.js` içinde.
 
+KYK sahnesinin sonunda kamera masadaki dizüstünün içine girer; ekrandaki video sayfadaki oynanış videosunun ta
+kendisidir. DiyetBütçem fişinde satıra dokununca besin ucuz karşılığıyla değişir; fiyatlar değişirse hem `sahne.js`
+hem `giris.js` içindeki `URUN` listesi güncellenir. Odanın ışığı ziyaretçinin cihaz saatine uyar, konum sorulmaz.
+
 Değiştirmek için `kaynak/` içindeki dosyaları düzenle, sonra:
 
 ```
@@ -42,7 +46,7 @@ npm install
 npm run yap
 ```
 
-Ardından `index.html` içindeki iki `sahne.js?v=3` adresinin numarasını artır ki tarayıcılar yenisini alsın.
+Ardından `index.html` içindeki iki `sahne.js?v=4` adresinin numarasını artır ki tarayıcılar yenisini alsın.
 
 ## Bilgisayarda açmak
 
