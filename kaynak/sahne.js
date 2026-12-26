@@ -1,6 +1,6 @@
 // ardayesilbas.com.tr: kaydırmaya bağlı üç boyutlu sahneler (three.js)
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Object3D, Color, Vector3, Points, PointsMaterial, BufferGeometry, BufferAttribute, AdditiveBlending, Raycaster, VideoTexture, TextureLoader,
+  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Object3D, Color, Vector3, Points, PointsMaterial, BufferGeometry, BufferAttribute, AdditiveBlending, Raycaster, TextureLoader,
   BoxGeometry, CylinderGeometry, LatheGeometry, PlaneGeometry, Vector2,
   MeshStandardMaterial, MeshBasicMaterial, DirectionalLight, PointLight, HemisphereLight,
   PMREMGenerator, CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping, PCFShadowMap, DoubleSide, DynamicDrawUsage
@@ -263,7 +263,7 @@ export function baslat(tuval, azHareket) {
     const golge = dar ? 1024 : 2048; if (anahtar.shadow.mapSize.x !== golge) { anahtar.shadow.mapSize.set(golge, golge); if (anahtar.shadow.map) { anahtar.shadow.map.dispose(); anahtar.shadow.map = null; } }
     cizici.setPixelRatio(Math.min(devicePixelRatio || 1, dar ? 1.75 : 2)); cizici.setSize(G, Yc, false);
     kam.aspect = G / Yc; kam.updateProjectionMatrix(); wp = 2 * UZ * Math.tan(kam.fov * Math.PI / 360) / Yc;
-    kirli = true;
+    kirli = true; ekranResmi();
   }
   const koy = (n, cx, cy, h) => { n.g.position.set((cx - G / 2) * wp, (Yc / 2 - cy) * wp, 0); n.g.scale.setScalar(h * wp / n.boy); return h * wp / n.boy; };
   const fare = { x: 0, y: 0, hx: 0, hy: 0 };
@@ -283,9 +283,16 @@ export function baslat(tuval, azHareket) {
   addEventListener('pointerup', birak); addEventListener('pointercancel', birak);
   let kirli = true, bas0 = 0, acilis = azHareket || scrollY > innerHeight ? 1 : 0; const yv = { yurt: 0, tlc: 0, db: 0 };
   // Ekrana girme, gerçek saat, fiş
-  const ek = { gir: false, saat: null, fisZip: 0, toplam: 264.04, gz: 0 }; let vt = null;
+  const ek = { gir: false, saat: null, fisZip: 0, toplam: 264.04, gz: 0, resim: '' };
+  // Yaklaşma bitince dizüstünün ekranının sayfadaki eni (px): geniş ekranda çerçevesi de görünür, dar ekranda tam en
+  const ekranEni = () => G / Y > 1.05 ? Math.min(G * .9, (Y - 112) / .5625) : G;
+  // Ekrandaki görüntü, sayfadaki .baslat bölümünün resmidir; dar ekranda yazıları büyük olanı kullanılır
+  const ekranResmi = () => {
+    const ad = ekranEni() < 760 ? 'ekran-dar' : 'ekran'; if (!ek.gir || ad === ek.resim) return; ek.resim = ad;
+    new TextureLoader().load(`assets/yurt/${ad}.webp?v=1`, q => { if (ek.resim !== ad) return; q.colorSpace = SRGBColorSpace; q.anisotropy = 8; const m = oda.yuz.material, eski = m.map; m.map = q; m.needsUpdate = true; if (eski) eski.dispose(); });
+  };
   function durum(k) { // o: sahnenin ekrandaki dikey kayması (px), p: sabitken ilerleme
-    const s = yer[k], gir = scrollY - s.ust, tam = s.boy - Y, pay = tam - (k === 'yurt' && ek.gir ? 1.15 * Y : 0);
+    const s = yer[k], gir = scrollY - s.ust, tam = s.boy - Y, pay = tam - (k === 'yurt' && ek.gir ? 1.5 * Y : 0);
     return { o: gir < 0 ? -gir : gir > tam ? tam - gir : 0, p: pay > 4 ? kis(gir / pay) : 1, z: tam > pay ? kis((gir - pay) / (.92 * Y)) : 0, gir };
   }
   function kare(ms) {
@@ -320,13 +327,13 @@ export function baslat(tuval, azHareket) {
       oda.cam.emissiveIntensity = ara(.7, .05, oyun.gece); oda.cam.color.set('#FFE3A6').lerp(new Color('#16324A'), oyun.gece); oda.ekran.emissiveIntensity = ara(.7, 2.2, oyun.gece);
       B.yurt.style.setProperty('--gece-oda', oyun.gece.toFixed(3));
       oda.guncelle(dag, t, ol);
-      // Dizüstünün ekranına gir: oda ekranla karşı karşıya gelene kadar döner, ekran görüntüyü doldurur
-      ek.gz += ((azHareket ? D.yurt.z : D.yurt.z) - ek.gz) * .16; if (Math.abs(ek.gz - D.yurt.z) < .0006) ek.gz = D.yurt.z;
+      // Dizüstüne yaklaş: oda, ekranla karşı karşıya gelene kadar döner
+      ek.gz += (D.yurt.z - ek.gz) * .16; if (Math.abs(ek.gz - D.yurt.z) < .0006) ek.gz = D.yurt.z;
       const z = ek.gir ? ek.gz : 0; oda.yuz.visible = ek.gir && !!oda.yuz.material.map; if (oda.yuz.visible) oda.ekran.emissiveIntensity = 0;
       if (z > 0) {
         const u = yum(z), rot = yum(kis(z * 1.5)), g = oda.g, C = new Vector3(.78, -.0455, -1.4015), eski = C.clone().applyEuler(g.rotation).multiplyScalar(ol).add(g.position);
         g.rotation.set(ara(g.rotation.x, .22, rot), ara(g.rotation.y, 0, rot), 0);
-        const hedef = wp * (G / Y > 1.05 ? Math.max(G / .38, Y / .21375) * 1.01 : G / .38); ol = ol * Math.pow(hedef / ol, u); g.scale.setScalar(ol);
+        const hedef = wp * ekranEni() / .38; ol = ol * Math.pow(hedef / ol, u); g.scale.setScalar(ol);
         eski.x = ara(eski.x, 0, yum(kis(z * 1.7))); eski.y = ara(eski.y, (Yc - Y) / 2 * wp + D.yurt.o * -wp, yum(kis(z * 1.7))); eski.z = ara(eski.z, 0, rot);
         g.position.copy(eski).sub(C.applyEuler(g.rotation).multiplyScalar(ol));
         oda.sandalye.position.x += 1.5 * yum(kis(z * 2.2)); oda.bavulP.position.x += 1.2 * yum(kis(z * 2.2));
@@ -385,5 +392,5 @@ export function baslat(tuval, azHareket) {
   const fisSec = n => { f.sec[n] = !f.sec[n]; ek.toplam = f.yenile(); ek.fisZip = 1; if (ek.fisDegisti) ek.fisDegisti(f.sec, ek.toplam); };
   return { oyun, yv, durum, olc, ek, fisSec,
     fisAc(v) { f.sec = v ? [false, false, false] : null; const t = f.yenile(); ek.toplam = v ? t : 264.04; ek.gosterge = 264.04; if (ek.fisDegisti) ek.fisDegisti(f.sec, ek.toplam); },
-    girAc(v, video) { ek.gir = v; if (v && !vt) { const mt = oda.yuz.material, ayar = q => { q.colorSpace = SRGBColorSpace; mt.map = q; mt.needsUpdate = true; }; new TextureLoader().load('assets/yurt/kapak.webp', q => { if (!vt || !vt.hazir) ayar(q); }); vt = new VideoTexture(video); const h = () => { vt.hazir = true; ayar(vt); }; if (video.readyState >= 2) h(); else video.addEventListener('loadeddata', h, { once: true }); } olc(); } };
+    girAc(v) { ek.gir = v; ekranResmi(); olc(); } };
 }

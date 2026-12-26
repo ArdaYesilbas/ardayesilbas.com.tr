@@ -30,19 +30,15 @@ if (!az) {
   const lenis = new Lenis({ lerp: .09, wheelMultiplier: .95 });
   (function kare(ms) { if (ms) lenis.raf(ms); requestAnimationFrame(kare); })();
   document.addEventListener('click', e => {
-    const a = e.target.closest('.ust a[href^="#"]'), h = a && document.querySelector(a.getAttribute('href'));
+    const a = e.target.closest('.ust a[href^="#"], .baslat a[href^="#"]'), h = a && document.querySelector(a.getAttribute('href'));
     if (!h || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); history.replaceState(null, '', a.getAttribute('href'));
     lenis.scrollTo(h.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(h).scrollMarginTop) || 0), { duration: 2.2 });
   });
 }
 
-/* ---- Ekrana girme: oynanış videosu dizüstünün ekranında oynar, sahnenin sonunda sayfayı kaplar ---- */
-if (S && !az) {
-  const video = document.getElementById('yurt-video');
-  document.getElementById('ekran-yuva').append(video);
-  kok.classList.add('ekrana'); S.girAc(true, video);
-}
+/* ---- Ekrana girme: yurt sahnesinin sonunda dizüstüne yaklaşılır, ekranında oyunun indirme ekranı açılır ---- */
+if (S && !az) { kok.classList.add('ekrana'); S.girAc(true); }
 
 /* ---- Değişen fiş: fişteki satıra ya da düğmesine dokununca besin ucuz karşılığıyla değişir ---- */
 if (S) {

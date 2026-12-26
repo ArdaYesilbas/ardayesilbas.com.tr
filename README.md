@@ -14,11 +14,11 @@ web.config          IIS için dosya türleri (.webp, .woff2, .mp4, .svg, .zip) v
 favicon.svg         Sekme simgesi
 assets/fonts/       Yazı tipleri (alt kümesi alınmış woff2) ve LISANSLAR.txt
 assets/tlc/         The Last Candle görselleri ve oynanış videosu
-assets/yurt/        Yurt Yaşantısı oynanış videosu ve kapak görseli
+assets/yurt/        Yurt Yaşantısı oynanış videosu, kapak görseli ve dizüstündeki indirme ekranının resimleri
 assets/sayfa.js     Menü, videolar, galeri ve e-posta adresi
 assets/sahne.js     Üç boyutlu sahneler: kaynak/ klasörünün three.js ve Lenis ile paketlenmiş hali (elle düzenleme)
 kaynak/             Sahnelerin kaynağı ve paketleme ayarı
-indir/              The Last Candle'ın indirilen zip'i (oyun, OKU_BENI, README, CREDITS, lisanslar)
+indir/              Oyunların indirilen zip'leri: The Last Candle ve Yurt Yaşantısı
 ```
 
 ## Üç boyutlu sahneler
@@ -35,8 +35,13 @@ Katman sırası: `.arka` (zemin ve dev yazı), `#tuval` (3B), `.on` (metin), `.d
 Yurt odası sürüklenince döner; lamba, dolap ve bavul dokununca tepki verir. Kaydırmayı Lenis yumuşatır, büyük
 yazılar ve listeler ekrana girerken belirir. Bu ikisi `kaynak/giris.js` içinde.
 
-Yurt sahnesinin sonunda kamera masadaki dizüstünün içine girer; ekrandaki video sayfadaki oynanış videosunun ta
-kendisidir. DiyetBütçem fişinde satıra dokununca besin ucuz karşılığıyla değişir; fiyatlar değişirse hem `sahne.js`
+Yurt sahnesinin sonunda kamera masadaki dizüstüne yaklaşır; ekranında oyunun ana menüsüne benzeyen indirme ekranı
+durur (`index.html` içindeki `.baslat`). Yaklaşırken 3B dizüstünde o ekranın resmi, sonda gerçeği görünür. `.baslat`
+bölümünün görünümü değişirse resimler `python3 kaynak/ekran.py` ile yeniden çekilir ve `sahne.js` içindeki `?v=1`
+artırılır. Sürüm ve boyut yazısı resimde yoktur, o değişince resim çekmek gerekmez. 3B yoksa ya da "hareketi azalt"
+açıksa indirme düğmesi ayrıntı bölümündedir.
+
+DiyetBütçem fişinde satıra dokununca besin ucuz karşılığıyla değişir; fiyatlar değişirse hem `sahne.js`
 hem `giris.js` içindeki `URUN` listesi güncellenir. Odanın ışığı ziyaretçinin cihaz saatine uyar, konum sorulmaz.
 
 Değiştirmek için `kaynak/` içindeki dosyaları düzenle, sonra:
@@ -47,8 +52,16 @@ npm install
 npm run yap
 ```
 
-Ardından `index.html` içindeki iki `sahne.js?v=5` adresinin numarasını artır ki tarayıcılar yenisini alsın.
+Ardından `index.html` içindeki iki `sahne.js?v=6` adresinin numarasını artır ki tarayıcılar yenisini alsın.
 `assets/sayfa.js` değişirse onun `?v=1` numarası da artırılır.
+
+## Oyunların yeni sürümü
+
+1. Yeni zip'i `indir/` klasörüne koy, eskisini sil.
+2. `index.html` içinde eski dosya adını ara ve iki düğmede de yenisiyle değiştir.
+3. Düğmelerin yanındaki sürüm ve MB yazısını güncelle (Yurt Yaşantısı'nda iki yerde: `.baslat-bilgi` ve `#yurt-indir`).
+
+GitHub 100 MB'tan büyük dosyayı kabul etmez.
 
 ## Güvenlik başlıkları
 
