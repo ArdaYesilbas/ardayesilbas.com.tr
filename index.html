@@ -271,11 +271,6 @@ a{color:inherit;text-underline-offset:3px}
 .ok{position:relative;width:26px;height:2px;background:var(--bal)}
 .ok::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:8px solid var(--bal);border-right:0}
 .mimari-not{margin:14px 0 0;font-size:1rem;max-width:34em}
-.api-satir{margin:22px 0 0;font-size:1rem}
-.api-durum{display:inline-flex;align-items:center;gap:7px;margin-left:6px;font-weight:600}
-.api-durum::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(247,239,220,.5)}
-.api-durum[data-durum="acik"]::before{background:#6FD08C}
-.api-durum[data-durum="kapali"]::before{background:#F07F5E}
 
 /* İletişim */
 .alt{position:relative;z-index:3;background:var(--gece);padding-block:clamp(64px,8vw,104px) 40px}
@@ -481,11 +476,10 @@ a{color:inherit;text-underline-offset:3px}
           <span>Flutter uygulaması</span><span class="ok"></span><span>.NET 10 Web API</span><span class="ok"></span><span>SQL Server</span>
         </div>
         <p class="mimari-not">Yapay zekâ yalnızca liste fotoğrafını okur. Bütçe ve besin hesabını API, veritabanındaki değerlerle yapar; telefon modele hiç bağlanmaz.</p>
-        <p class="api-satir">Sunucu: <a href="https://api.ardayesilbas.com.tr/api/durum">api.ardayesilbas.com.tr</a><span class="api-durum" id="api-durum" aria-live="polite">kontrol ediliyor</span></p>
         <dl class="kunye">
           <div><dt>Teknoloji</dt><dd>Flutter, .NET 10 Web API, SQL Server, EF Core</dd></div>
           <div><dt>Platform</dt><dd>Android, Google Play'e hazırlanıyor</dd></div>
-          <div><dt>Durum</dt><dd>Kayıt, giriş, e-posta doğrulama, profil ve 140 besinlik veritabanı hazır; sırada listeyi okuma ve plan motoru var</dd></div>
+          <div><dt>Durum</dt><dd>Diyet listesini fotoğraftan okuma ve bütçeye göre 7 ya da 30 günlük plan hazır; sırada alışveriş listesi ve Google Play kapalı testi var</dd></div>
           <div><dt>Kod</dt><dd><a href="https://github.com/ArdaYesilbas/DiyetButcem">GitHub'da açık</a></dd></div>
         </dl>
         </div>
@@ -621,15 +615,6 @@ a{color:inherit;text-underline-offset:3px}
     eposta.href = 'mailto:' + adres;
     eposta.textContent = adres;
   }
-
-  // DiyetBütçem sunucusu ayakta mı
-  var durum = document.getElementById('api-durum');
-  var iptal = 'AbortController' in window ? new AbortController() : null;
-  var sure = setTimeout(function () { if (iptal) iptal.abort(); }, 7000);
-  fetch('https://api.ardayesilbas.com.tr/api/durum', { mode: 'no-cors', cache: 'no-store', signal: iptal ? iptal.signal : undefined })
-    .then(function () { durum.textContent = 'şu an çalışıyor'; durum.dataset.durum = 'acik'; })
-    .catch(function () { durum.textContent = 'şu an ulaşılamıyor'; durum.dataset.durum = 'kapali'; })
-    .then(function () { clearTimeout(sure); });
 })();
 </script>
 <!-- 3B sahneler, odayla oynama, akıcı kaydırma. Yüklenmezse sayfa yazılarıyla çalışmaya devam eder. -->
