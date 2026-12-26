@@ -1,6 +1,6 @@
 # ardayesilbas.com.tr
 
-Arda Yeşilbaş'ın kişisel sitesi: tek sayfada üç proje (KYK Simülatörü, The Last Candle, DiyetBütçem).
+Arda Yeşilbaş'ın kişisel sitesi: tek sayfada üç proje (Yurt Yaşantısı, The Last Candle, DiyetBütçem).
 
 Site düz HTML, CSS ve JavaScript'ten oluşur. Sayfanın kendisinde derleme adımı yoktur; yalnızca üç boyutlu
 sahneler (`assets/sahne.js`) `kaynak/` klasöründen üretilir. Turkticaret'teki Windows Plesk
@@ -9,12 +9,13 @@ sunucusunda `httpdocs` klasöründen yayınlanır.
 ## Klasörler
 
 ```
-index.html          Sayfanın tamamı (stiller ve betik içinde)
-web.config          IIS için dosya türleri (.webp, .woff2, .mp4, .svg)
+index.html          Sayfa ve stilleri
+web.config          IIS için dosya türleri (.webp, .woff2, .mp4, .svg, .zip) ve güvenlik başlıkları
 favicon.svg         Sekme simgesi
 assets/fonts/       Yazı tipleri (alt kümesi alınmış woff2) ve LISANSLAR.txt
 assets/tlc/         The Last Candle görselleri ve oynanış videosu
-assets/kyk/         KYK Simülatörü oynanış videosu ve kapak görseli
+assets/yurt/        Yurt Yaşantısı oynanış videosu ve kapak görseli
+assets/sayfa.js     Menü, videolar, galeri ve e-posta adresi
 assets/sahne.js     Üç boyutlu sahneler: kaynak/ klasörünün three.js ve Lenis ile paketlenmiş hali (elle düzenleme)
 kaynak/             Sahnelerin kaynağı ve paketleme ayarı
 indir/              The Last Candle'ın indirilen zip'i (oyun, OKU_BENI, README, CREDITS, lisanslar)
@@ -34,7 +35,7 @@ Katman sırası: `.arka` (zemin ve dev yazı), `#tuval` (3B), `.on` (metin), `.d
 Yurt odası sürüklenince döner; lamba, dolap ve bavul dokununca tepki verir. Kaydırmayı Lenis yumuşatır, büyük
 yazılar ve listeler ekrana girerken belirir. Bu ikisi `kaynak/giris.js` içinde.
 
-KYK sahnesinin sonunda kamera masadaki dizüstünün içine girer; ekrandaki video sayfadaki oynanış videosunun ta
+Yurt sahnesinin sonunda kamera masadaki dizüstünün içine girer; ekrandaki video sayfadaki oynanış videosunun ta
 kendisidir. DiyetBütçem fişinde satıra dokununca besin ucuz karşılığıyla değişir; fiyatlar değişirse hem `sahne.js`
 hem `giris.js` içindeki `URUN` listesi güncellenir. Odanın ışığı ziyaretçinin cihaz saatine uyar, konum sorulmaz.
 
@@ -46,7 +47,15 @@ npm install
 npm run yap
 ```
 
-Ardından `index.html` içindeki iki `sahne.js?v=4` adresinin numarasını artır ki tarayıcılar yenisini alsın.
+Ardından `index.html` içindeki iki `sahne.js?v=5` adresinin numarasını artır ki tarayıcılar yenisini alsın.
+`assets/sayfa.js` değişirse onun `?v=1` numarası da artırılır.
+
+## Güvenlik başlıkları
+
+`web.config` tarayıcıya şu kuralları gönderir: sayfa yalnızca bu sitedeki betik, görsel, video ve yazı tiplerini
+yükler, sayfaya gömülü betik çalışmaz, site başka bir sayfada çerçeve içine alınamaz, adres hep HTTPS ile açılır.
+Bu yüzden betikler `index.html` içine değil `assets/` altına yazılır. Dışarıdan bir şey eklenecekse (gömülü YouTube
+videosu gibi) adresi `web.config` içindeki `Content-Security-Policy` satırına da yazılmalı, yoksa sayfada boş kalır.
 
 ## Bilgisayarda açmak
 

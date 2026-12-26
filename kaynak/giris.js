@@ -17,7 +17,7 @@ try {
 
 /* ---- Akıcı kaydırma ve yazı girişleri ("hareketi azalt" açıksa hiç kurulmaz) ---- */
 if (!az) {
-  sec('.kyk-soz p, .tlc-slogan, .alt h2').forEach(e => {
+  sec('.yurt-soz p, .tlc-slogan, .alt h2').forEach(e => {
     const m = e.textContent;
     e.innerHTML = '<span class="okunur"></span>' + m.split(' ').map((s, i) => `<span class="mk" aria-hidden="true"><i style="--n:${i}">${s}</i></span>`).join(' ');
     e.firstChild.textContent = m;
@@ -25,7 +25,7 @@ if (!az) {
   sec('.degisim li, .madde li, .adimlar li').forEach(e => { e.classList.add('gir'); e.style.setProperty('--n', [...e.parentNode.children].indexOf(e)); });
   kok.classList.add('akis');
   const go = new IntersectionObserver(g => g.forEach(x => { if (x.isIntersecting) { x.target.classList.add('girdi'); go.unobserve(x.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  sec('.kyk-soz p, .tlc-slogan, .alt h2, .gir').forEach(e => go.observe(e));
+  sec('.yurt-soz p, .tlc-slogan, .alt h2, .gir').forEach(e => go.observe(e));
 
   const lenis = new Lenis({ lerp: .09, wheelMultiplier: .95 });
   (function kare(ms) { if (ms) lenis.raf(ms); requestAnimationFrame(kare); })();
@@ -39,7 +39,7 @@ if (!az) {
 
 /* ---- Ekrana girme: oynanış videosu dizüstünün ekranında oynar, sahnenin sonunda sayfayı kaplar ---- */
 if (S && !az) {
-  const video = document.getElementById('kyk-video');
+  const video = document.getElementById('yurt-video');
   document.getElementById('ekran-yuva').append(video);
   kok.classList.add('ekrana'); S.girAc(true, video);
 }
