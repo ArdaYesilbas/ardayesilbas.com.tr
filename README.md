@@ -61,6 +61,9 @@ Ardından `index.html` içindeki iki `sahne.js?v=6` adresinin numarasını artı
 2. `index.html` içinde eski dosya adını ara ve iki düğmede de yenisiyle değiştir.
 3. Düğmelerin yanındaki sürüm ve MB yazısını güncelle (Yurt Yaşantısı'nda iki yerde: `.baslat-bilgi` ve `#yurt-indir`).
 
+The Last Candle itch.io'da da yayında (https://saasme.itch.io/the-last-candle); yeni sürüm oraya da yüklenir. Sitedeki
+zip oradakinin aynısıdır, yalnızca `OKU_BENI.txt` ve `README.txt` içinde geri bildirim için e-posta adresi de yazar.
+
 GitHub 100 MB'tan büyük dosyayı kabul etmez.
 
 ## Güvenlik başlıkları
